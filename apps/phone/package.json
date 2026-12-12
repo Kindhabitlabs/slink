@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview --port 5174 --host",
     "typecheck": "tsc -p tsconfig.json",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "python3 scripts/make-icons.py"
   },
   "dependencies": {
     "@slink/core": "*",

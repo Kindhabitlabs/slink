@@ -74,7 +74,7 @@ footer span::before {
   background: var(--slink-sky);
 }
 .entering::before {
-  background: var(--slink-teal);
+  background: var(--slink-green);
 }
 .exiting::before {
   background: var(--slink-orange);

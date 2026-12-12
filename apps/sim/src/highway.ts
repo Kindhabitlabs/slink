@@ -125,7 +125,7 @@ function palm(x: number, h: number, r: number) {
   ctx.translate(x, h);
   ctx.scale(r, r);
   ctx.rotate(random() * Math.PI);
-  ctx.fillStyle = random() > 0.45 ? PALETTE.teal : PALETTE.pink;
+  ctx.fillStyle = random() > 0.45 ? PALETTE.green : PALETTE.pink;
   for (let leaf = 0; leaf < 8; leaf++) {
     ctx.rotate(Math.PI / 4);
     ctx.globalAlpha = 0.13 + random() * 0.18;
@@ -168,7 +168,7 @@ function landscape() {
     ctx.stroke();
   }
   for (const [w, color] of [
-    [22, PALETTE.magenta + '26'],
+    [22, PALETTE.red + '26'],
     [12, PALETTE.pink + '55'],
     [5, PALETTE.pink],
     [0, '#1e1442'],
@@ -177,7 +177,7 @@ function landscape() {
     path(3, split, 1205, 42 + w, color);
     path(0, 0, 1200, 84 + w, color, 21);
   }
-  path(0, 0, 1200, 2, PALETTE.gold, -17);
+  path(0, 0, 1200, 2, PALETTE.yellow, -17);
   path(2, 0, rampStart, 2, 'white', -17);
   path(3, rampEnd, 1200, 2, 'white', -17);
   path(2, 0, merge, 2, 'white', 17);
@@ -197,7 +197,7 @@ function landscape() {
     [933, 268, 'Off-ramp ↘'],
     [600, 25, 'Eastbound →'],
   ] as const) {
-    box(x - 62, h - 1, 124, 34, 8, PALETTE.magenta);
+    box(x - 62, h - 1, 124, 34, 8, PALETTE.red);
     box(x - 60, h + 1, 120, 30, 6, PALETTE.night);
     ctx.fillStyle = 'white';
     ctx.fillText(label, x, h + 21);
@@ -215,7 +215,7 @@ function draw() {
     ctx.translate(c.x, y(c.lane, c.x));
     ctx.rotate(Math.atan(y(c.lane, c.x + 1) - y(c.lane, c.x)));
     box(-13, -5, 28, 15, 5, '#10192788');
-    box(-14, -7, 28, 14, 4, c.exit ? PALETTE.orange : c.enter ? PALETTE.teal : PALETTE.sky);
+    box(-14, -7, 28, 14, 4, c.exit ? PALETTE.orange : c.enter ? PALETTE.green : PALETTE.sky);
     box(-9, -6, 17, 12, 3, PALETTE.night);
     box(-6, -5, 10, 10, 2, c.exit ? '#ffc190' : c.enter ? '#48e3cd' : '#bcecff');
     for (const h of [-6, 3]) {

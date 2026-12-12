@@ -8,6 +8,7 @@ const ICONS = [
   'icon.svg',
   'icon-192.png',
   'icon-512.png',
+  'icon-maskable-512.png',
   'apple-touch-icon.png',
 ].map((name) => new URL(name, ROOT).href);
 

@@ -21,9 +21,17 @@ body {
 .screen[hidden] {
   display: none;
 }
+.brand-mark {
+  width: 22vmin;
+  max-width: 112px;
+  height: auto;
+  aspect-ratio: 1;
+  margin-top: 6vh;
+  border-radius: 22%;
+}
 h1 {
   font-size: 12vmin;
-  margin: 8vh 0 0;
+  margin: 2vh 0 0;
   align-self: flex-start;
   line-height: 1.15;
 }
@@ -55,7 +63,7 @@ button.big {
   --slink-fg: #fbefff;
   --slink-muted: #b9a8d3;
   --slink-border: #3d2b72;
-  --slink-focus: #ffc53d;
+  --slink-focus: var(--slink-yellow);
   background: var(--slink-bg);
   color: var(--slink-fg);
   padding: 0;
@@ -67,13 +75,13 @@ button.big {
   align-self: center;
   padding: 5px 10px;
   color: var(--slink-night);
-  background: var(--slink-gold);
+  background: var(--slink-yellow);
   border-radius: 999px;
   font-weight: 800;
   letter-spacing: 0.05em;
 }
 #source-mode[data-mode='live'] {
-  background: var(--slink-teal);
+  background: var(--slink-green);
 }
 .top {
   display: flex;
@@ -139,6 +147,19 @@ small {
 .band.none {
   background: var(--slink-cue-none);
   color: var(--slink-cue-none-fg);
+}
+/* A shape as well as a colour, so the cue never depends on colour vision. Decorative: the words carry the meaning. */
+.band.speedUp::before {
+  content: '\25B2  ';
+  content: '\25B2  ' / '';
+}
+.band.easeOff::before {
+  content: '\25BC  ';
+  content: '\25BC  ' / '';
+}
+.band.hold::before {
+  content: '\25CF  ';
+  content: '\25CF  ' / '';
 }
 .status {
   padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
