@@ -6,3 +6,4 @@ export * from './slinkController';
 export * from './metrics';
 export * from './ringRoad';
 export * from './geo';
+export * from './highwaySim';

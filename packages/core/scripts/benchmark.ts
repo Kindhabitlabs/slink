@@ -2,7 +2,13 @@
  * Headless comparison: how much does Slink help, and how fresh must the data be?
  * Run with `npm run benchmark`. Optional flags: --seeds 3 --warmup 300 --measure 600
  */
-import { RingRoadSim, mpsToMph, type SimMetrics } from '../src/index';
+import {
+  HighwaySim,
+  RingRoadSim,
+  mpsToMph,
+  type HighwayMetrics,
+  type SimMetrics,
+} from '../src/index';
 
 const args = new Map<string, string>();
 for (let i = 2; i < process.argv.length; i += 2)
@@ -68,3 +74,51 @@ const table = rows.map((r) => {
 
 console.log(`Ring road, ${SEEDS} seeds, ${WARMUP}s warm-up, ${MEASURE}s measured\n`);
 console.table(table);
+
+// ---------------------------------------------------------------------------
+// Open highway with an on-ramp bottleneck: the traffic ahead is not the global
+// average, so data age should matter more here than on the ring.
+// ---------------------------------------------------------------------------
+const HW_SEEDS = Number(args.get('hwseeds') ?? 8); // more seeds: the bottleneck is near-critical, so single runs are noisy
+const HW_WARMUP = Number(args.get('hwwarmup') ?? 600);
+const HW_MEASURE = Number(args.get('hwmeasure') ?? 900);
+const HW_DELAYS = [0, 30, 60, 120];
+
+function runHighway(slinkFraction: number, dataDelay: number, seed: number): HighwayMetrics {
+  const sim = new HighwaySim({ seed, slinkFraction, dataDelay });
+  sim.run(HW_WARMUP);
+  sim.resetMetrics();
+  sim.run(HW_MEASURE);
+  return sim.metrics();
+}
+
+const hwRows: { label: string; delay: string; m: HighwayMetrics[] }[] = [];
+for (const f of FRACTIONS) {
+  const delays = f === 0 ? [0] : HW_DELAYS;
+  for (const d of delays) {
+    const m = Array.from({ length: HW_SEEDS }, (_, s) => runHighway(f, d, s + 1));
+    hwRows.push({ label: `${Math.round(f * 100)}%`, delay: f === 0 ? '-' : `${d}s`, m });
+  }
+}
+
+const hwTable = hwRows.map((r) => {
+  const pick = (fn: (x: HighwayMetrics) => number) => avg(r.m.map(fn));
+  return {
+    'Slink cars': r.label,
+    'Data age': r.delay,
+    'Avg mph': pick((x) => mpsToMph(x.all.meanSpeed)).toFixed(1),
+    'Speed swing mph': pick((x) => mpsToMph(x.all.speedStd)).toFixed(1),
+    'Brakes/car/hr': pick((x) => x.all.brakesPerCarHour).toFixed(0),
+    'Normal cars brakes/hr': pick((x) => x.human.brakesPerCarHour).toFixed(0),
+    MPG: pick((x) => x.all.mpg).toFixed(1),
+    'Time stopped %': pick((x) => x.all.stoppedFraction * 100).toFixed(1),
+    'Exits/hr': pick((x) => x.exitsPerHour).toFixed(0),
+    'Travel min': (pick((x) => x.meanTravelTime) / 60).toFixed(2),
+    'Guard hits': pick((x) => x.collisionsPrevented).toFixed(0),
+  };
+});
+
+console.log(
+  `\nHighway with on-ramp, ${HW_SEEDS} seeds, ${HW_WARMUP}s warm-up, ${HW_MEASURE}s measured (stats cover the section upstream of and through the merge)\n`,
+);
+console.table(hwTable);
