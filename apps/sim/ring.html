@@ -29,12 +29,17 @@
       <section class="pair">
         <article class="panel" aria-labelledby="h-normal">
           <h2 id="h-normal">Normal traffic</h2>
-          <canvas
-            id="ring-normal"
-            class="ring"
-            role="img"
-            aria-label="Ring road, normal traffic"
-          ></canvas>
+          <div class="ring-display">
+            <canvas
+              id="ring-normal"
+              class="ring"
+              role="img"
+              aria-label="Ring road, normal traffic"
+            ></canvas>
+            <div class="ring-mean">
+              <span>Mean now</span><strong id="mean-normal">--</strong><span>mph</span>
+            </div>
+          </div>
           <div class="ts-wrap">
             <canvas
               id="ts-normal"
@@ -47,12 +52,17 @@
         </article>
         <article class="panel" aria-labelledby="h-slink">
           <h2 id="h-slink">With Slink</h2>
-          <canvas
-            id="ring-slink"
-            class="ring"
-            role="img"
-            aria-label="Ring road, with Slink cars"
-          ></canvas>
+          <div class="ring-display">
+            <canvas
+              id="ring-slink"
+              class="ring"
+              role="img"
+              aria-label="Ring road, with Slink cars"
+            ></canvas>
+            <div class="ring-mean">
+              <span>Mean now</span><strong id="mean-slink">--</strong><span>mph</span>
+            </div>
+          </div>
           <div class="ts-wrap">
             <canvas
               id="ts-slink"
@@ -73,7 +83,7 @@
       </div>
 
       <section class="card">
-        <h2>Results so far</h2>
+        <h2>Results since reset</h2>
         <table>
           <thead>
             <tr>

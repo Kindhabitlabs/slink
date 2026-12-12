@@ -116,7 +116,6 @@ export function setupControls(h: ControlHandlers): Settings {
     pause.textContent = h.onPause() ? 'Play' : 'Pause';
   });
   document.getElementById('btn-reset')!.addEventListener('click', () => {
-    pause.textContent = 'Pause';
     h.onReset();
   });
   return s;

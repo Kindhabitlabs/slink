@@ -202,6 +202,7 @@ function reset() {
   history = [];
   for (let i = 0; i < 900; i++) tick(1 / 30);
   clock = 0;
+  budget = 0;
   metrics();
   draw();
 }
@@ -210,29 +211,34 @@ function showPause() {
 }
 get('pause').onclick = () => {
   paused = !paused;
+  if (paused) cancelAnimationFrame(frameId);
+  else {
+    last = performance.now();
+    frameId = requestAnimationFrame(frame);
+  }
   showPause();
 };
 get('rate').onclick = () => {
   rate = rate === 4 ? 1 : rate * 2;
   get('rate').textContent = rate + '×';
 };
+let frameId = 0;
+let budget = 0;
 get('reset').onclick = reset;
 reset();
 showPause();
-let last = performance.now(),
-  budget = 0;
+let last = performance.now();
 function frame(now: number) {
-  if (!paused) {
-    budget += Math.min(0.1, (now - last) / 1000) * rate;
-    while (budget >= 1 / 60) {
-      const prev = Math.floor(clock);
-      tick(1 / 60);
-      budget -= 1 / 60;
-      if (Math.floor(clock) > prev) metrics();
-    }
-    draw();
-  }
+  budget += Math.max(0, Math.min(0.1, (now - last) / 1000)) * rate;
   last = now;
-  requestAnimationFrame(frame);
+  const moved = budget >= 1 / 60;
+  while (budget >= 1 / 60) {
+    const prev = Math.floor(clock);
+    tick(1 / 60);
+    budget -= 1 / 60;
+    if (Math.floor(clock) > prev) metrics();
+  }
+  if (moved) draw();
+  frameId = requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+if (!paused) frameId = requestAnimationFrame(frame);

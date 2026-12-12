@@ -65,11 +65,33 @@ h2 {
 .pair .panel {
   text-align: center;
 }
-.ring {
+.ring-display {
+  position: relative;
   width: min(100%, 360px);
+  margin: 0 auto 8px;
+  container-type: inline-size;
+}
+.ring-mean {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--slink-muted);
+  font-size: clamp(11px, 5cqw, 15px);
+}
+.ring-mean strong {
+  color: var(--slink-fg);
+  font-size: clamp(24px, 20cqw, 62px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.ring {
+  width: 100%;
   aspect-ratio: 1;
   display: block;
-  margin: 0 auto 8px;
 }
 .ts-wrap {
   position: relative;

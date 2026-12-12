@@ -13,6 +13,7 @@ export class TimeSpace {
   private ctx: CanvasRenderingContext2D;
   private secPerPx = SIM_DEFAULTS.diagramWindowSeconds / SIM_DEFAULTS.diagramWidthPx;
   private nextT = 0;
+  private dirty = true;
 
   constructor(private canvas: HTMLCanvasElement) {
     this.off.width = canvas.width = SIM_DEFAULTS.diagramWidthPx;
@@ -27,11 +28,13 @@ export class TimeSpace {
     this.offCtx.fillStyle = '#1b1b1b';
     this.offCtx.fillRect(0, 0, this.off.width, this.off.height);
     this.nextT = simTime;
+    this.dirty = true;
   }
 
   /** Call after every sim step; adds columns when enough sim time has passed. */
   sample(sim: RingRoadSim): void {
     if (sim.time < this.nextT) return;
+    this.dirty = true;
     let cols = 0;
     while (sim.time >= this.nextT) {
       cols++;
@@ -53,6 +56,8 @@ export class TimeSpace {
   }
 
   draw(): void {
+    if (!this.dirty) return;
     this.ctx.drawImage(this.off, 0, 0);
+    this.dirty = false;
   }
 }

@@ -16,7 +16,8 @@ const tsN = new TimeSpace($('ts-normal'));
 const tsS = new TimeSpace($('ts-slink'));
 const table = new MetricsTable($('metrics-body'), $('measured'));
 
-let paused = false;
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('btn-pause').textContent = paused ? 'Play' : 'Pause';
 let settings: Settings;
 
 /** Step both sims one tick together, feeding the diagrams. */
@@ -43,6 +44,7 @@ function resetAndWarmUp(): void {
   tsS.clear(0);
   const steps = Math.round(D.warmUpSeconds / normal.config.dt);
   for (let i = 0; i < steps; i++) stepBoth(); // diagrams fill with the warm-up history
+  budget = 0;
   applyLive(settings);
 }
 
@@ -54,9 +56,18 @@ function applyLive(s: Settings): void {
   normal.resetMetrics(); // fair comparison from this moment
   slink.resetMetrics();
   refreshTable();
+  draw();
+}
+
+function currentMph(sim: RingRoadSim): string {
+  if (!sim.vehicles.length) return '--';
+  const total = sim.vehicles.reduce((sum, car) => sum + car.speed, 0);
+  return mpsToMph(total / sim.vehicles.length).toFixed(1);
 }
 
 function refreshTable(): void {
+  $('mean-normal').textContent = currentMph(normal);
+  $('mean-slink').textContent = currentMph(slink);
   table.update(normal.metrics(), slink.metrics());
 }
 
@@ -64,9 +75,18 @@ settings = setupControls({
   onLive: applyLive,
   onSpeed: () => {},
   onCarCount: () => resetAndWarmUp(),
-  onPause: () => (paused = !paused),
+  onPause: () => {
+    paused = !paused;
+    if (paused) {
+      cancelAnimationFrame(frameId);
+      refreshTable();
+    } else {
+      last = performance.now();
+      frameId = requestAnimationFrame(frame);
+    }
+    return paused;
+  },
   onReset: () => {
-    paused = false;
     resetAndWarmUp();
   },
 });
@@ -99,31 +119,35 @@ function updateDashboard(): void {
     adv?.targetSpeed != null ? Math.round(mpsToMph(adv.targetSpeed)).toString() : '--';
 }
 
-let last = performance.now();
-let budget = 0;
-let lastMetrics = 0;
-function frame(now: number): void {
-  const elapsed = Math.min(0.1, (now - last) / 1000); // cap so a hidden tab doesn't jump
-  last = now;
-  if (!paused) {
-    budget += elapsed * settings.simSpeed;
-    const dt = normal.config.dt;
-    let steps = Math.floor(budget / dt + 1e-9);
-    budget -= steps * dt;
-    steps = Math.min(steps, D.maxStepsPerFrame);
-    for (let i = 0; i < steps; i++) stepBoth();
-  }
+function draw() {
   ringN.draw(normal);
   ringS.draw(slink);
   tsN.draw();
   tsS.draw();
   updateDashboard();
+}
+
+let frameId = 0;
+let budget = 0;
+let lastMetrics = 0;
+function frame(now: number): void {
+  const elapsed = Math.max(0, Math.min(0.1, (now - last) / 1000));
+  last = now;
+  budget += elapsed * settings.simSpeed;
+  const dt = normal.config.dt;
+  const steps = Math.floor(budget / dt + 1e-9);
+  budget -= steps * dt;
+  for (let i = 0; i < Math.min(steps, D.maxStepsPerFrame); i++) stepBoth();
+  if (steps) draw();
   if (now - lastMetrics >= D.metricsRefreshMs) {
     lastMetrics = now;
-    if (!paused) refreshTable();
+    refreshTable();
   }
-  requestAnimationFrame(frame);
+  frameId = requestAnimationFrame(frame);
 }
 
 resetAndWarmUp();
-requestAnimationFrame(frame);
+let last = performance.now();
+if (!paused) frameId = requestAnimationFrame(frame);
+window.addEventListener('resize', draw);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);

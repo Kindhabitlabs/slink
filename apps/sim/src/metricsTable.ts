@@ -45,18 +45,21 @@ export class MetricsTable {
   }
 
   update(normal: SimMetrics, slink: SimMetrics): void {
+    const measured = normal.measuredTime > 0 && slink.measuredTime > 0;
     ROWS.forEach((r, i) => {
       const a = r.get(normal);
       const b = r.get(slink);
       const cell = this.cells[i]!;
-      cell.a.textContent = r.fmt(a);
-      cell.b.textContent = r.fmt(b);
+      cell.a.textContent = measured ? r.fmt(a) : '--';
+      cell.b.textContent = measured ? r.fmt(b) : '--';
       // Only highlight when the displayed values actually differ.
-      const differ = r.fmt(a) !== r.fmt(b);
+      const differ = cell.a.textContent !== cell.b.textContent;
       const bWins = r.better === 'high' ? b > a : b < a;
       cell.a.classList.toggle('better', differ && !bWins);
       cell.b.classList.toggle('better', differ && bWins);
     });
-    this.measured.textContent = `Measured over the last ${formatClock(slink.measuredTime)}`;
+    this.measured.textContent = measured
+      ? `Measured over the last ${formatClock(slink.measuredTime)}`
+      : 'Waiting for traffic samples';
   }
 }
