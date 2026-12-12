@@ -38,6 +38,12 @@ export class Voice {
   private last: SpokenState | null = null;
   private lastAt = -Infinity;
 
+  reset(): void {
+    if (this.last && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    this.last = null;
+    this.lastAt = -Infinity;
+  }
+
   /** Call from a user gesture: iOS only allows speech after one. */
   prime(): void {
     if (!('speechSynthesis' in window)) return;

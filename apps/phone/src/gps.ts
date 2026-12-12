@@ -3,6 +3,34 @@ import { haversineDistance, initialBearing, type GeoFix } from '@slink/core';
 /** Moving less than this (metres) between fixes is treated as GPS jitter: no heading is derived. */
 export const MIN_HEADING_MOVE_M = 5;
 
+// Prototype quality limits for live display. A real zero speed is valid.
+const MAX_AGE_S = 5;
+const MAX_ACCURACY_M = 50;
+function usablePosition(fix: RawPosition) {
+  return (
+    Number.isFinite(fix.lat) &&
+    Math.abs(fix.lat) <= 90 &&
+    Number.isFinite(fix.lon) &&
+    Math.abs(fix.lon) <= 180 &&
+    Number.isFinite(fix.timestamp) &&
+    fix.accuracy !== null &&
+    fix.accuracy >= 0 &&
+    fix.accuracy <= MAX_ACCURACY_M
+  );
+}
+
+export function usableSpeedFix(fix: GeoFix | null, now: number): fix is GeoFix & { speed: number } {
+  return (
+    fix !== null &&
+    usablePosition(fix) &&
+    now >= fix.timestamp &&
+    now - fix.timestamp < MAX_AGE_S &&
+    fix.speed !== null &&
+    Number.isFinite(fix.speed) &&
+    fix.speed >= 0
+  );
+}
+
 export interface RawPosition {
   lat: number;
   lon: number;
@@ -24,6 +52,16 @@ export class FixBuilder {
   private lastHeading: number | null = null;
 
   build(raw: RawPosition): GeoFix {
+    // Do not estimate speed across stale or low-quality positions.
+    const valid = usablePosition(raw);
+    if (
+      !valid ||
+      (this.prev &&
+        (raw.timestamp < this.prev.timestamp || raw.timestamp - this.prev.timestamp >= MAX_AGE_S))
+    ) {
+      this.prev = null;
+      this.lastHeading = null;
+    }
     const p = this.prev;
     let speed = raw.speed !== null && Number.isFinite(raw.speed) ? raw.speed : null;
     let heading = raw.heading !== null && Number.isFinite(raw.heading) ? raw.heading : null;
@@ -35,7 +73,7 @@ export class FixBuilder {
     }
     if (heading === null)
       heading = this.lastHeading; // keep last known while stopped
-    else this.lastHeading = heading;
+    else if (valid) this.lastHeading = heading;
     const fix: GeoFix = {
       lat: raw.lat,
       lon: raw.lon,
@@ -45,8 +83,7 @@ export class FixBuilder {
       accuracy: raw.accuracy,
     };
     // Only advance the reference point once we have moved enough, so slow driving still yields a heading.
-    if (!p || haversineDistance(p, raw) > MIN_HEADING_MOVE_M || raw.timestamp - p.timestamp > 5)
-      this.prev = fix;
+    if (valid && (!p || haversineDistance(p, raw) > MIN_HEADING_MOVE_M)) this.prev = fix;
     return fix;
   }
 }
@@ -78,6 +115,8 @@ export class GpsWatcher {
         });
       },
       (err) => {
+        this.fix = null;
+        this.builder = new FixBuilder();
         this.error = err.code === 1 ? 'GPS permission denied (needs HTTPS)' : 'GPS unavailable';
       },
       { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 },
@@ -87,5 +126,8 @@ export class GpsWatcher {
   stop(): void {
     if (this.id !== null) navigator.geolocation.clearWatch(this.id);
     this.id = null;
+    this.fix = null;
+    this.error = null;
+    this.builder = new FixBuilder();
   }
 }

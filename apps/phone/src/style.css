@@ -62,10 +62,24 @@ button.big {
   gap: 0;
   height: 100dvh;
 }
+#source-mode {
+  margin-right: auto;
+  align-self: center;
+  padding: 5px 10px;
+  color: var(--slink-night);
+  background: var(--slink-gold);
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+#source-mode[data-mode='live'] {
+  background: var(--slink-teal);
+}
 .top {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  padding: 8px 12px 0;
+  padding: max(8px, env(safe-area-inset-top)) 12px 0;
 }
 .top #gear {
   font-size: 22px;
@@ -190,4 +204,18 @@ small {
   border: 1px solid var(--slink-border);
   background: var(--slink-surface);
   color: inherit;
+}
+
+@media (max-width: 380px) {
+  .top {
+    gap: 5px;
+    padding-inline: 6px;
+  }
+  .top button {
+    padding-inline: 7px;
+    font-size: 14px;
+  }
+  #source-mode {
+    font-size: 13px;
+  }
 }

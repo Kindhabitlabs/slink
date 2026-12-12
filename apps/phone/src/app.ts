@@ -7,7 +7,7 @@ import {
   type TrafficSample,
 } from '@slink/core';
 import { LOG_INTERVAL_S, LOOP_HZ, defaultServerUrl, type PhoneSettings } from './config';
-import { GpsWatcher } from './gps';
+import { GpsWatcher, usableSpeedFix } from './gps';
 import { loadSettings, saveSettings } from './settings';
 import { DemoSource } from './sources/demo';
 import { PeersSource } from './sources/peers';
@@ -24,6 +24,14 @@ const CUE_TEXT = {
   hold: 'HOLD',
   none: 'NO DATA',
 } as const;
+
+const WAITING: Advisory = {
+  targetSpeed: null,
+  cue: 'none',
+  reason: 'Waiting for data',
+  dataAge: null,
+  sampleCount: 0,
+};
 
 export class App {
   private settings: PhoneSettings = loadSettings();
@@ -81,6 +89,9 @@ export class App {
     }
     for (const src of this.sources) src.start();
     this.lastTick = null;
+    $('source-mode').textContent = this.demo ? 'DEMO' : 'LIVE';
+    $('source-mode').dataset.mode = s.mode;
+    this.render(WAITING, null, null, null);
   }
 
   private tick(): void {
@@ -90,26 +101,35 @@ export class App {
     this.lastTick = now;
 
     const fix: GeoFix | null = this.settings.mode === 'live' ? this.gps.fix : null;
-    // GPS fixes older than 5 s are not trusted for speed.
-    const freshFix = fix && now - fix.timestamp < 5 ? fix : null;
+    const freshFix = usableSpeedFix(fix, now) ? fix : null;
     const samples: TrafficSample[] = [];
-    for (const src of this.sources) {
-      try {
-        samples.push(...src.samples(now, freshFix));
-      } catch {
-        /* a failing source must never stop the loop */
+    if (this.demo || freshFix) {
+      for (const src of this.sources) {
+        try {
+          samples.push(...src.samples(now, freshFix));
+        } catch {
+          /* a failing source must never stop the loop */
+        }
       }
     }
-    const ownSpeed = this.demo ? this.demo.ownSpeed() : (freshFix?.speed ?? 0);
-    const adv = this.controller.update({ now, dt, ownSpeed, samples });
+    const ownSpeed = this.demo ? this.demo.ownSpeed() : freshFix?.speed;
+    let adv = WAITING;
+    if (ownSpeed === undefined) {
+      this.controller.reset();
+      this.voice.reset();
+    } else {
+      adv = this.controller.update({ now, dt, ownSpeed, samples });
+    }
 
     const advisedMph = adv.targetSpeed === null ? null : mpsToMph(adv.targetSpeed);
-    const gpsMph = this.demo || freshFix?.speed != null ? mpsToMph(ownSpeed) : null;
+    const gpsMph = ownSpeed === undefined ? null : mpsToMph(ownSpeed);
     this.render(adv, advisedMph, gpsMph, freshFix);
-    this.voice.update(
-      { cue: adv.cue, mph: advisedMph === null ? null : Math.round(advisedMph) },
-      now,
-    );
+    if (ownSpeed !== undefined && $('settings').hidden) {
+      this.voice.update(
+        { cue: adv.cue, mph: advisedMph === null ? null : Math.round(advisedMph) },
+        now,
+      );
+    }
 
     const used = this.sources.map((s) => s.name).join('+');
     this.log.maybeRecord(
@@ -140,6 +160,10 @@ export class App {
     const band = $('band');
     band.className = `band ${adv.cue}`;
     band.textContent = CUE_TEXT[adv.cue];
+    if (!this.demo && !fix) {
+      $('status').textContent = this.gps.error ?? 'Waiting for a reliable GPS speed';
+      return;
+    }
     const names = this.sources.map((s) => s.name).join(' + ') || 'none';
     const age = adv.dataAge === null ? '-' : `${adv.dataAge.toFixed(0)} s`;
     const gps = this.demo
@@ -151,6 +175,7 @@ export class App {
   }
 
   private openSettings(): void {
+    this.voice.reset();
     const s = this.settings;
     $<HTMLSelectElement>('mode').value = s.mode;
     $<HTMLInputElement>('useTomTom').checked = s.useTomTom;
