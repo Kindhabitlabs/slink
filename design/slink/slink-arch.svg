@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="481 12 710 369" role="img" aria-label="Slink traffic light arch">
+  <circle cx="546" cy="316" r="45" fill="#F52236"/>
+  <g fill="none" stroke-width="54" stroke-linecap="round">
+    <path stroke="#F52236" d="M576.49 222.27 A302.43 302.43 0 0 1 627.13 151.68"/>
+    <path stroke="#FFCC17" d="M690.4 101.5 A302.43 302.43 0 0 1 770.68 68.27 M850.91 59.06 A302.43 302.43 0 0 1 936.63 73.21"/>
+    <path stroke="#19BC58" d="M1009.63 107.74 A302.43 302.43 0 0 1 1074.96 165.01 M1118.75 232.87 A302.43 302.43 0 0 1 1144 316"/>
+  </g>
+</svg>
