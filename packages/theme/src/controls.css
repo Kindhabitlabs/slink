@@ -1,0 +1,451 @@
+/* Slink modern UI controls. Class-based: nothing here applies until used.
+   Uses only --slink-* tokens; works in light and dark. */
+
+/* ---------- Range ---------- */
+.slink-range {
+  --fill: 50%;
+  --_track: color-mix(in srgb, var(--slink-surface-2) 70%, var(--slink-border));
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+  outline: none;
+}
+.slink-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--slink-magenta) 0%,
+      var(--slink-orange) calc(var(--fill) * 0.8),
+      var(--slink-gold) var(--fill),
+      transparent var(--fill)
+    ),
+    var(--_track);
+  background-color: var(--_track);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--slink-border) 60%, transparent);
+}
+.slink-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--_track);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--slink-border) 60%, transparent);
+}
+.slink-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--slink-magenta), var(--slink-orange), var(--slink-gold));
+}
+.slink-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px; /* (6 - 22) / 2: centre on the track */
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: #fff;
+  border: 3px solid var(--slink-accent);
+  box-shadow: 0 2px 6px rgb(18 11 46 / 0.3);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.slink-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: #fff;
+  border: 3px solid var(--slink-accent);
+  box-shadow: 0 2px 6px rgb(18 11 46 / 0.3);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.slink-range:hover::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--slink-accent) 18%, transparent),
+    0 2px 6px rgb(18 11 46 / 0.3);
+}
+.slink-range:hover::-moz-range-thumb {
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--slink-accent) 18%, transparent),
+    0 2px 6px rgb(18 11 46 / 0.3);
+}
+.slink-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.slink-range:active::-moz-range-thumb {
+  transform: scale(1.12);
+}
+.slink-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 3px var(--slink-bg),
+    0 0 0 6px var(--slink-focus);
+}
+.slink-range:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 3px var(--slink-bg),
+    0 0 0 6px var(--slink-focus);
+}
+.slink-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+.slink-range:disabled::-webkit-slider-thumb {
+  box-shadow: none;
+  transform: none;
+}
+.slink-range:disabled::-moz-range-thumb {
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---------- Field ---------- */
+.slink-field {
+  display: block;
+  margin: 0 0 16px;
+}
+.slink-field__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--slink-fg);
+}
+.slink-value {
+  display: inline-block;
+  min-width: 3.5em;
+  padding: 2px 10px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--slink-accent);
+  background: color-mix(in srgb, var(--slink-accent) 8%, var(--slink-surface));
+}
+.slink-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--slink-muted);
+}
+
+/* ---------- Buttons ---------- */
+.slink-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--slink-accent-fg);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--slink-accent) 92%, #fff) 0%,
+    var(--slink-accent) 100%
+  );
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--slink-accent) 40%, transparent),
+    0 4px 12px color-mix(in srgb, var(--slink-accent) 25%, transparent);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+.slink-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 2px 4px color-mix(in srgb, var(--slink-accent) 45%, transparent),
+    0 8px 20px color-mix(in srgb, var(--slink-accent) 35%, transparent);
+}
+.slink-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--slink-accent) 40%, transparent);
+}
+.slink-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+.slink-btn:focus-visible {
+  outline: 3px solid var(--slink-focus);
+  outline-offset: 2px;
+}
+.slink-btn--ghost {
+  color: var(--slink-fg);
+  background: transparent;
+  border-color: var(--slink-border);
+  box-shadow: none;
+}
+.slink-btn--ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--slink-accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--slink-accent) 45%, var(--slink-border));
+  box-shadow: none;
+}
+.slink-btn--ghost:active:not(:disabled) {
+  box-shadow: none;
+}
+.slink-btn--icon {
+  width: 40px;
+  min-width: 40px;
+  padding: 0;
+}
+.slink-btn--icon > svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+.slink-btn--sm {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+}
+.slink-btn--icon.slink-btn--sm {
+  width: 32px;
+  min-width: 32px;
+  padding: 0;
+}
+
+/* ---------- Segmented ---------- */
+.slink-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--slink-surface-2);
+  border: 1px solid var(--slink-border);
+}
+.slink-segmented > button,
+.slink-segmented > label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--slink-muted);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.slink-segmented > button:hover,
+.slink-segmented > label:hover {
+  color: var(--slink-fg);
+}
+.slink-segmented > input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.slink-segmented > button[aria-pressed='true'],
+.slink-segmented > input[type='radio']:checked + label {
+  color: var(--slink-accent);
+  background: var(--slink-surface);
+  box-shadow:
+    0 1px 2px rgb(18 11 46 / 0.18),
+    0 2px 8px rgb(18 11 46 / 0.12);
+}
+.slink-segmented > button:focus-visible,
+.slink-segmented > input[type='radio']:focus-visible + label {
+  outline: 3px solid var(--slink-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Switch ---------- */
+.slink-switch {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--slink-surface-2) 60%, var(--slink-border));
+  box-shadow: inset 0 0 0 1px var(--slink-border);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.slink-switch::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(18 11 46 / 0.35);
+  transition: transform 0.2s ease;
+}
+.slink-switch:checked {
+  background: linear-gradient(135deg, var(--slink-magenta), var(--slink-orange));
+  box-shadow: inset 0 0 0 1px transparent;
+}
+.slink-switch:checked::before {
+  transform: translateX(18px);
+}
+.slink-switch:focus-visible {
+  outline: 3px solid var(--slink-focus);
+  outline-offset: 2px;
+}
+.slink-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Card ---------- */
+.slink-card {
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--slink-surface);
+  color: var(--slink-fg);
+  border: 1px solid color-mix(in srgb, var(--slink-border) 70%, transparent);
+  box-shadow:
+    0 1px 2px rgb(18 11 46 / 0.06),
+    0 4px 12px rgb(18 11 46 / 0.06),
+    0 16px 40px rgb(18 11 46 / 0.08);
+}
+.slink-card__title {
+  margin: 0 0 16px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--slink-fg);
+}
+
+/* ---------- Stat ---------- */
+.slink-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--slink-surface-2);
+}
+.slink-stat__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slink-muted);
+}
+.slink-stat__value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--slink-fg);
+}
+.slink-stat__unit {
+  margin-left: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--slink-muted);
+}
+.slink-delta {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--slink-muted);
+  background: var(--slink-surface);
+}
+.slink-delta--good {
+  color: var(--slink-good-fg);
+  background: var(--slink-good-bg);
+}
+.slink-delta--bad {
+  color: var(--slink-bad-fg);
+  background: var(--slink-bad-bg);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  /* Vendor pseudo-elements get their own rules: a browser drops a whole
+     selector list if it contains one it doesn't recognise. */
+  .slink-range,
+  .slink-btn,
+  .slink-segmented > button,
+  .slink-segmented > label,
+  .slink-switch,
+  .slink-switch::before {
+    transition: none !important;
+  }
+  .slink-range::-webkit-slider-thumb {
+    transition: none !important;
+  }
+  .slink-range::-moz-range-thumb {
+    transition: none !important;
+  }
+  .slink-btn:hover:not(:disabled),
+  .slink-btn:active:not(:disabled) {
+    transform: none !important;
+  }
+  .slink-range:active::-webkit-slider-thumb {
+    transform: none !important;
+  }
+  .slink-range:active::-moz-range-thumb {
+    transform: none !important;
+  }
+  .slink-switch:checked::before {
+    transform: none;
+    left: 21px;
+  }
+}
+
+/* Dark: a sunken night track with a raised surface-2 selection. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .slink-segmented {
+    background: var(--slink-bg);
+  }
+  :root:not([data-theme='light']) .slink-segmented > button[aria-pressed='true'],
+  :root:not([data-theme='light']) .slink-segmented > input[type='radio']:checked + label {
+    background: var(--slink-surface-2);
+  }
+}
+:root[data-theme='dark'] .slink-segmented {
+  background: var(--slink-bg);
+}
+:root[data-theme='dark'] .slink-segmented > button[aria-pressed='true'],
+:root[data-theme='dark'] .slink-segmented > input[type='radio']:checked + label {
+  background: var(--slink-surface-2);
+}

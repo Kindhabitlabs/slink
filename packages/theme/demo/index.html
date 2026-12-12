@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slink controls</title>
+    <script type="module" src="./demo.ts"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        background: var(--slink-bg);
+        color: var(--slink-fg);
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        display: grid;
+        gap: 20px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 18px 0;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 22px;
+      }
+      .sw {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <h1 class="slink-gradient-text">Slink controls</h1>
+        <div class="slink-segmented" id="theme" role="group" aria-label="Preview theme">
+          <button type="button" data-t="light" aria-pressed="true">Light</button>
+          <button type="button" data-t="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+      <section class="slink-card">
+        <h2 class="slink-card__title">Simulator controls</h2>
+        <div class="slink-field">
+          <label class="slink-field__row" for="share"
+            ><span>Slink cars</span><output class="slink-value" id="share-v">20%</output></label
+          >
+          <input class="slink-range" id="share" type="range" min="0" max="50" step="1" value="20" />
+          <p class="slink-hint">Share of cars following Slink advice.</p>
+        </div>
+        <div class="slink-field">
+          <label class="slink-field__row" for="age"
+            ><span>Data age</span><output class="slink-value" id="age-v">30 s</output></label
+          >
+          <input class="slink-range" id="age" type="range" min="0" max="120" step="5" value="30" />
+          <p class="slink-hint">How stale the speed feed is.</p>
+        </div>
+        <div class="slink-field">
+          <label class="slink-field__row" for="cph"
+            ><span>Cars per hour</span><output class="slink-value" id="cph-v">1200</output></label
+          >
+          <input
+            class="slink-range"
+            id="cph"
+            type="range"
+            min="200"
+            max="2400"
+            step="100"
+            value="1200"
+          />
+        </div>
+        <div class="row">
+          <div class="slink-segmented" id="speed" role="group" aria-label="Sim speed">
+            <button type="button" aria-pressed="true">1×</button>
+            <button type="button" aria-pressed="false">2×</button>
+            <button type="button" aria-pressed="false">4×</button>
+          </div>
+          <label class="sw"
+            ><input class="slink-switch" type="checkbox" role="switch" checked /> Voice
+            prompts</label
+          >
+        </div>
+        <div class="actions">
+          <button class="slink-btn" id="pause" type="button">Pause</button>
+          <button class="slink-btn slink-btn--ghost" id="reset" type="button">Reset</button>
+          <button
+            class="slink-btn slink-btn--icon slink-btn--ghost"
+            type="button"
+            aria-label="Restart"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z" />
+            </svg>
+          </button>
+          <button class="slink-btn slink-btn--sm" type="button" disabled>Disabled</button>
+        </div>
+        <div class="stats">
+          <div class="slink-stat">
+            <span class="slink-stat__label">Avg speed</span
+            ><span class="slink-stat__value">62<span class="slink-stat__unit">km/h</span></span
+            ><span class="slink-delta slink-delta--good">+4.2%</span>
+          </div>
+          <div class="slink-stat">
+            <span class="slink-stat__label">Stops</span
+            ><span class="slink-stat__value">18<span class="slink-stat__unit">/km</span></span
+            ><span class="slink-delta slink-delta--bad">+3</span>
+          </div>
+          <div class="slink-stat">
+            <span class="slink-stat__label">Fuel</span
+            ><span class="slink-stat__value">7.1<span class="slink-stat__unit">L/100</span></span
+            ><span class="slink-delta">0.0</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

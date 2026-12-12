@@ -63,3 +63,65 @@ export const CUE_COLORS: Record<'speedUp' | 'easeOff' | 'hold' | 'none', CueColo
   hold: { bg: '#2F66EE', fg: '#FFFFFF' },
   none: { bg: '#6B6280', fg: '#FFFFFF' },
 };
+
+/**
+ * Fill percentage for a range, as a CSS string such as '37.5%'. Clamped to
+ * 0%..100%; returns '0%' when max <= min or any input is not finite.
+ */
+export function rangeFill(min: number, max: number, value: number): string {
+  if (![min, max, value].every(Number.isFinite) || max <= min) return '0%';
+  const t = Math.min(1, Math.max(0, (value - min) / (max - min)));
+  return `${+(t * 100).toFixed(4)}%`;
+}
+
+/** Minimal shape of a range input needed by syncRange. */
+export type RangeLike = Pick<HTMLInputElement, 'min' | 'max' | 'value'> & {
+  style: Pick<CSSStyleDeclaration, 'setProperty'>;
+};
+
+/**
+ * Set the `--fill` custom property on a `.slink-range` from its min/max/value
+ * (HTML defaults: min 0, max 100).
+ */
+export function syncRange(input: RangeLike): void {
+  const min = input.min === '' ? 0 : Number(input.min);
+  const max = input.max === '' ? 100 : Number(input.max);
+  input.style.setProperty('--fill', rangeFill(min, max, Number(input.value)));
+}
+
+/**
+ * Sync every `input.slink-range` under `root` and keep `--fill` updated on
+ * `input` and `change` events (delegated, so ranges added later work too).
+ * Returns a cleanup function that removes the listeners.
+ */
+export function enhanceRanges(root: ParentNode = document): () => void {
+  const sel = 'input.slink-range';
+  const all = () => root.querySelectorAll<HTMLInputElement>(sel);
+  all().forEach(syncRange);
+  const onEvent = (e: Event) => {
+    const t = e.target;
+    if (t instanceof HTMLInputElement && t.matches(sel)) syncRange(t);
+  };
+  root.addEventListener('input', onEvent);
+  root.addEventListener('change', onEvent);
+  return () => {
+    root.removeEventListener('input', onEvent);
+    root.removeEventListener('change', onEvent);
+  };
+}
+
+/**
+ * Programmatically set a range value. Setting `.value` directly fires no
+ * event, so the fill would go stale: always use this (or call syncRange
+ * afterwards) for resets. Dispatches a bubbling `input` event unless
+ * `emit` is false.
+ */
+export function setRangeValue(
+  input: HTMLInputElement,
+  value: number | string,
+  { emit = true }: { emit?: boolean } = {},
+): void {
+  input.value = String(value);
+  syncRange(input);
+  if (emit) input.dispatchEvent(new Event('input', { bubbles: true }));
+}
