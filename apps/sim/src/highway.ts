@@ -1,3 +1,4 @@
+import { PALETTE } from '@slink/theme';
 import {
   advance,
   type Car,
@@ -17,15 +18,19 @@ canvas.height = 700;
 const ctx = canvas.getContext('2d')!;
 ctx.scale(2, 2);
 const get = (id: string) => document.getElementById(id)!;
-const inputs = Array.from(document.querySelectorAll('input'));
-const demand = inputs.map((input, i) => {
-  input.oninput = () => {
-    demand[i] = +input.value;
-    input.previousElementSibling!.textContent = input.value + (i === 2 ? '%' : ' cars/h');
-  };
-  return +input.value;
-});
-inputs.forEach((input) => input.dispatchEvent(new Event('input')));
+function slider(id: string, unit: string) {
+  const input = get(id) as HTMLInputElement;
+  const output = input.closest('label')!.querySelector('output')!;
+  function update() {
+    output.value = input.value + unit;
+  }
+  input.addEventListener('input', update);
+  update();
+  return input;
+}
+const mainFlow = slider('main-flow', ' cars/h');
+const rampFlow = slider('ramp-flow', ' cars/h');
+const exitShare = slider('exit-share', '%');
 let cars: Car[] = [],
   clock = 0,
   seed = 1,
@@ -40,7 +45,8 @@ function random() {
 function tick(dt: number) {
   clock += dt;
   for (let lane = 0; lane < 3; lane++) {
-    arrivals[lane] += (dt * (lane === 2 ? demand[1] : demand[0] / 2)) / 3600;
+    arrivals[lane] +=
+      (dt * (lane === 2 ? rampFlow.valueAsNumber : mainFlow.valueAsNumber / 2)) / 3600;
     if (arrivals[lane] >= 1 && !cars.some((c) => c.lane === lane && c.x < 35)) {
       arrivals[lane]--;
       cars.push({
@@ -48,7 +54,7 @@ function tick(dt: number) {
         x: -20,
         v: spawnSpeed(lane, -20, cars),
         enter: lane === 2,
-        exit: lane === 1 && random() * 100 < demand[2],
+        exit: lane === 1 && random() * 100 < exitShare.valueAsNumber,
       });
     }
   }
@@ -82,16 +88,39 @@ function box(x: number, y: number, w: number, h: number, r: number, color: strin
   ctx.roundRect(x, y, w, h, r);
   ctx.fill();
 }
+// Top-down palms are painted once with the rest of the static map.
+function palm(x: number, h: number, r: number) {
+  ctx.save();
+  ctx.translate(x, h);
+  ctx.scale(r, r);
+  ctx.rotate(random() * Math.PI);
+  ctx.fillStyle = random() > 0.45 ? PALETTE.teal : PALETTE.pink;
+  for (let leaf = 0; leaf < 8; leaf++) {
+    ctx.rotate(Math.PI / 4);
+    ctx.globalAlpha = 0.13 + random() * 0.18;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(0.45, -0.45, 1, 0);
+    ctx.quadraticCurveTo(0.51, -0.1, 0.42, 0.12);
+    ctx.lineTo(0.4, 0);
+    ctx.lineTo(0.32, 0.14);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+}
 function landscape() {
-  box(0, 0, 1200, 350, 0, '#c5dcb1');
-  for (let i = 0; i < 180; i++) {
+  const dusk = ctx.createLinearGradient(0, 0, 1200, 350);
+  dusk.addColorStop(0, '#592055');
+  dusk.addColorStop(0.48, PALETTE.violet);
+  dusk.addColorStop(1, '#2e2357');
+  ctx.fillStyle = dusk;
+  ctx.fillRect(0, 0, 1200, 350);
+  for (let i = 0; i < 110; i++) {
     const x = random() * 1200,
       h = random() * 350;
-    if ((h > 54 && h < 205) || Math.abs(y(2, x) - h) < 48 || Math.abs(y(3, x) - h) < 48) continue;
-    const r = 4 + random() * 11;
-    box(x + 3, h + 5, r * 2, r * 2, r, '#213e3426');
-    box(x, h, r * 2, r * 2, r, random() > 0.5 ? '#609969' : '#77ab70');
-    box(x + 2, h + 1, r * 1.5, r * 1.5, r, '#a3ce83aa');
+    if ((h > 48 && h < 218) || Math.abs(y(2, x) - h) < 63 || Math.abs(y(3, x) - h) < 63) continue;
+    palm(x, h, 11 + random() * 26);
   }
   function path(
     lane: number,
@@ -108,15 +137,16 @@ function landscape() {
     ctx.stroke();
   }
   for (const [w, color] of [
-    [16, '#acc098'],
-    [7, '#e1e2d5'],
-    [0, '#414c58'],
+    [22, PALETTE.magenta + '26'],
+    [12, PALETTE.pink + '55'],
+    [5, PALETTE.pink],
+    [0, '#1e1442'],
   ] as const) {
     path(2, -5, merge, 42 + w, color);
     path(3, split, 1205, 42 + w, color);
     path(0, 0, 1200, 84 + w, color, 21);
   }
-  path(0, 0, 1200, 2, '#ffdc80', -17);
+  path(0, 0, 1200, 2, PALETTE.gold, -17);
   path(2, 0, rampStart, 2, 'white', -17);
   path(3, rampEnd, 1200, 2, 'white', -17);
   path(2, 0, merge, 2, 'white', 17);
@@ -127,7 +157,7 @@ function landscape() {
   path(1, rampStart, gate + taper / 2, 2, 'white', 21);
   path(1, split + taper / 2, rampEnd, 2, 'white', 21);
   ctx.setLineDash([15, 13]);
-  path(0, 0, 1200, 2, '#eef2ef', 21);
+  path(0, 0, 1200, 2, 'white', 21);
   ctx.setLineDash([]);
   ctx.font = 'bold 15px system-ui';
   ctx.textAlign = 'center';
@@ -136,8 +166,8 @@ function landscape() {
     [933, 268, 'Off-ramp ↘'],
     [600, 25, 'Eastbound →'],
   ] as const) {
-    box(x - 62, h - 1, 124, 34, 8, '#fff');
-    box(x - 60, h + 1, 120, 30, 6, '#17634f');
+    box(x - 62, h - 1, 124, 34, 8, PALETTE.magenta);
+    box(x - 60, h + 1, 120, 30, 6, PALETTE.night);
     ctx.fillStyle = 'white';
     ctx.fillText(label, x, h + 21);
   }
@@ -154,12 +184,13 @@ function draw() {
     ctx.translate(c.x, y(c.lane, c.x));
     ctx.rotate(Math.atan(y(c.lane, c.x + 1) - y(c.lane, c.x)));
     box(-13, -5, 28, 15, 5, '#10192788');
-    box(-14, -7, 28, 14, 4, c.exit ? '#ffad4f' : c.enter ? '#48e0b3' : '#97c4ff');
-    box(-9, -6, 17, 12, 3, '#213848');
-    box(-6, -5, 10, 10, 2, c.exit ? '#ffd28b' : c.enter ? '#95f6d5' : '#d6e7ff');
+    box(-14, -7, 28, 14, 4, c.exit ? PALETTE.orange : c.enter ? PALETTE.teal : PALETTE.sky);
+    box(-9, -6, 17, 12, 3, PALETTE.night);
+    box(-6, -5, 10, 10, 2, c.exit ? '#ffc190' : c.enter ? '#48e3cd' : '#bcecff');
     for (const h of [-6, 3]) {
       box(11, h, 3, 3, 1, '#fffde2');
-      box(-14, h, 3, 3, 1, c.v < 45 ? '#ff3629' : '#a52b27');
+      box(-15, h - 1, 5, 5, 1, PALETTE.night);
+      box(-15, h, 4, 3, 1, c.v < 45 ? '#ff233c' : '#8c2447');
     }
     ctx.restore();
   }

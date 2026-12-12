@@ -9,13 +9,21 @@
   <body>
     <nav>
       <strong
-        ><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-          <rect width="34" height="34" rx="10" fill="#104f45" />
+        ><svg width="36" height="36" aria-hidden="true" viewBox="0 0 512 512">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FF2E88" />
+              <stop offset="0.55" stop-color="#FF8A3D" />
+              <stop offset="1" stop-color="#FFC53D" />
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="96" fill="url(#g)" />
           <path
-            d="M6 19Q13 19 16 11T28 5M6 28Q15 28 18 20T28 14"
-            stroke="#bdff91"
-            stroke-width="4"
+            d="M60 256 C100 120 160 120 200 256 S280 392 320 256 S380 256 452 256"
             fill="none"
+            stroke="#fff"
+            stroke-width="36"
+            stroke-linecap="round"
           /></svg
         >Slink</strong
       ><a aria-current="page" href="./">Highway</a><a href="./ring.html">Compare with Slink</a>
@@ -24,22 +32,29 @@
       <header>
         <div>
           <small>TRAFFIC LAB &nbsp; / &nbsp; 01</small>
-          <h1>Highway interchange</h1>
+          <h1 class="slink-gradient-text">Highway interchange</h1>
         </div>
         <div class="tools">
           <button id="reset" aria-label="Reset simulation" title="Reset simulation">↺</button
-          ><button id="rate">1×</button><button id="pause">Ⅱ &nbsp; Pause</button>
+          ><button id="rate" title="Change playback speed">1×</button
+          ><button id="pause">Ⅱ &nbsp; Pause</button>
         </div>
       </header>
       <section>
-        <div class="map">
+        <div
+          class="map"
+          tabindex="0"
+          role="region"
+          aria-label="Highway simulation. Scroll horizontally to see both ramps."
+        >
           <canvas
             aria-label="Two eastbound lanes with a merging entrance on the left and an exit on the right"
           ></canvas>
         </div>
+        <div class="pan-hint" aria-hidden="true">↔ Scroll sideways to see both ramps</div>
         <footer>
-          <span>● &nbsp;Through</span><span>● &nbsp;Entering</span><span>● &nbsp;Exiting</span
-          ><b id="time"></b>
+          <span class="through">Through</span><span class="entering">Entering</span
+          ><span class="exiting">Exiting</span><b id="time"></b>
         </footer>
       </section>
       <div class="grid">
@@ -47,14 +62,15 @@
           <h2>Traffic demand</h2>
           <label
             >Main highway <output></output
-            ><input type="range" min="600" max="4400" step="100" value="3100"
+            ><input id="main-flow" type="range" min="600" max="4400" step="100" value="3100"
           /></label>
           <label
-            >On-ramp <output></output><input type="range" min="0" max="1600" step="50" value="900"
+            >On-ramp <output></output
+            ><input id="ramp-flow" type="range" min="0" max="1600" step="50" value="900"
           /></label>
           <label
             >Exit share of right lane <output></output
-            ><input type="range" min="0" max="100" step="5" value="25"
+            ><input id="exit-share" type="range" min="0" max="100" step="5" value="25"
           /></label>
         </section>
         <section>
@@ -71,8 +87,8 @@
             role="img"
             aria-label="Speed history from zero to 70 miles per hour"
           >
-            <path stroke="#dce5df" d="M0 2H500 M0 32H500 M0 64H500" />
-            <polyline stroke="#078669" stroke-width="3" fill="none" />
+            <path stroke="var(--slink-border)" d="M0 2H500 M0 32H500 M0 64H500" />
+            <polyline stroke="var(--slink-accent)" stroke-width="3" fill="none" />
           </svg>
         </section>
       </div>
