@@ -1,20 +1,4 @@
-@import '@slink/theme/theme.css';
-
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background:
-    radial-gradient(ellipse 70% 300px at 10% 0%, #ff2e8814, transparent),
-    radial-gradient(ellipse 60% 300px at 90% 0%, #ff8a3d1f, transparent), var(--slink-bg);
-  color: var(--slink-fg);
-  font:
-    15px system-ui,
-    sans-serif;
-}
-nav,
-nav strong,
+@import './simulator.css';
 header,
 .tools,
 footer,
@@ -23,31 +7,11 @@ footer,
   align-items: center;
   gap: 12px;
 }
-nav {
-  background: var(--slink-surface);
-  padding: 15px max(4%, (100% - 1160px)/2);
-  border-bottom: 1px solid var(--slink-border);
-  gap: 4px;
-}
-nav strong {
-  margin-right: auto;
-  font-size: 25px;
-  letter-spacing: -1px;
-}
-a {
-  color: var(--slink-accent);
-}
-nav a,
 button {
   font: 600 14px system-ui;
-  text-decoration: none;
   color: var(--slink-fg);
   padding: 10px 16px;
   border-radius: 10px;
-}
-[aria-current] {
-  background: var(--slink-surface-2);
-  color: var(--slink-accent);
 }
 main {
   width: min(92%, 1160px);
@@ -200,9 +164,6 @@ p {
     gap: 9px;
     font-size: 11px;
   }
-  nav a {
-    padding: 9px;
-  }
   main {
     margin-top: 20px;
   }
@@ -218,17 +179,6 @@ p {
 }
 
 @media (max-width: 420px) {
-  nav {
-    flex-wrap: wrap;
-  }
-  nav strong {
-    font-size: 20px;
-    gap: 6px;
-  }
-  nav a {
-    padding: 9px 6px;
-    font-size: 12px;
-  }
   footer {
     flex-wrap: wrap;
   }

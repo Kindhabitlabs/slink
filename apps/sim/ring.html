@@ -7,18 +7,28 @@
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
+    <nav>
+      <strong><img src="./src/mark.svg" alt="" width="36" height="36" />Slink</strong
+      ><a href="./">Highway</a><a aria-current="page" href="./ring.html">Compare with Slink</a>
+    </nav>
     <header>
-      <a href="./" style="color:var(--accent)">← Highway simulation</a>
-      <h1>Slink: traffic wave simulator</h1>
-      <p>
-        Cars on a looping road, each reacting only to the car ahead. Watch stop-and-go waves form on
-        the left, then see how a few Slink cars calm them on the right.
-      </p>
+      <div>
+        <small>Traffic lab &nbsp; / &nbsp; 02</small>
+        <h1 class="slink-gradient-text">Compare with Slink</h1>
+        <p>
+          Start with identical traffic on two looping roads. Change the share of Slink cars and
+          watch how the waves evolve.
+        </p>
+      </div>
+      <div class="btns">
+        <button id="btn-pause" type="button">Pause</button
+        ><button id="btn-reset" type="button">Reset</button>
+      </div>
     </header>
     <main>
       <section class="pair">
         <article class="panel" aria-labelledby="h-normal">
-          <h2 id="h-normal">Everyone drives normally</h2>
+          <h2 id="h-normal">Normal traffic</h2>
           <canvas
             id="ring-normal"
             class="ring"
@@ -32,8 +42,7 @@
               role="img"
               aria-label="Time-space diagram, normal traffic"
             ></canvas>
-            <span class="ax ax-x">time → (last 3 min)</span
-            ><span class="ax ax-y">position on road</span>
+            <span class="ax ax-x">Last 3 min →</span><span class="ax ax-y">position on road</span>
           </div>
         </article>
         <article class="panel" aria-labelledby="h-slink">
@@ -51,14 +60,13 @@
               role="img"
               aria-label="Time-space diagram, with Slink cars"
             ></canvas>
-            <span class="ax ax-x">time → (last 3 min)</span
-            ><span class="ax ax-y">position on road</span>
+            <span class="ax ax-x">Last 3 min →</span><span class="ax ax-y">position on road</span>
           </div>
         </article>
       </section>
 
       <div class="legend">
-        <span>Car speed:</span><span>0 mph</span><span id="legend-bar" class="bar"></span
+        <span>Speed</span><span>0 mph</span><span id="legend-bar" class="bar"></span
         ><span id="legend-max"></span>
         <span class="key"><i class="k-slink"></i> Slink car</span>
         <span class="key"><i class="k-brake"></i> braking</span>
@@ -116,10 +124,6 @@
             ></output>
             <small>Restarts both simulations.</small>
           </div>
-          <div class="btns">
-            <button id="btn-pause" type="button">Pause</button
-            ><button id="btn-reset" type="button">Reset</button>
-          </div>
         </div>
         <div class="card">
           <h2>Slink car dashboard</h2>
@@ -147,13 +151,13 @@
           of the brakes can ripple backwards and make everyone stop, then go, then stop again.
         </p>
         <p>
-          The pictures below each ring show the same road over the last three minutes. Dark diagonal
-          bands are stop-and-go waves moving backwards through traffic.
+          The charts show each position on the road over the last three minutes. Dark diagonal bands
+          show slow traffic moving backwards through the line of cars.
         </p>
         <p>
           Slink cars drive the steady average speed of the traffic ahead instead of copying the car
-          in front. That soaks up the wave, so the bands fade and everyone, not only Slink drivers,
-          stops less and burns less fuel.
+          in front. Compare the results to see whether smoother speeds reduce braking. Fuel economy
+          is a simulation estimate.
         </p>
       </section>
     </main>
