@@ -6,9 +6,9 @@ Stop-and-go traffic waves form because drivers only react to the car directly ah
 
 Every push to `main` rebuilds and publishes the site with GitHub Pages (see `.github/workflows/pages.yml`).
 
-- Home: https://khlinc.github.io/slink/
-- Simulator: https://khlinc.github.io/slink/sim/
-- Phone app: https://khlinc.github.io/slink/phone/ (HTTPS, so phone GPS works here)
+- Home: https://kindhabitlabs.github.io/slink/
+- Simulator: https://kindhabitlabs.github.io/slink/sim/
+- Phone app: https://kindhabitlabs.github.io/slink/phone/ (HTTPS, so phone GPS works here)
 
 ## Folder map
 
