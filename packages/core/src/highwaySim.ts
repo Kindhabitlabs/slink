@@ -74,7 +74,15 @@ export const DEFAULT_HIGHWAY_CONFIG: HighwayConfig = {
   dt: 0.1,
   seed: 1,
   human: DEFAULT_IDM,
-  slink: { ...DEFAULT_SLINK_CONFIG, horizon: 800 },
+  slink: {
+    ...DEFAULT_SLINK_CONFIG,
+    horizon: 800,
+    weightLength: 800 / 3,
+    // Tuned (8+8 paired seeds, rush hour, 20% Slink): 1.2 keeps exits/h and
+    // travel time at baseline; 1.5+ open holes the ramp can't use and lose
+    // 3-10% throughput. Same value as the default, set here on purpose.
+    maxGapFactor: 1.2,
+  },
 };
 
 /** A road car. lane 0 = mainline, 1 = waiting on the ramp (drawing only). */
@@ -328,7 +336,13 @@ export class HighwaySim {
       const controller = this.controllers.get(veh.id);
       if (veh.isSlink && controller) {
         const samples = probe ? this.samplesFromProbe(veh, probe) : [];
-        const advice = controller.update({ now: this.time, dt, ownSpeed: veh.speed, samples });
+        const advice = controller.update({
+          now: this.time,
+          dt,
+          ownSpeed: veh.speed,
+          samples,
+          ...(i > 0 ? { gapAhead: this.gapOf(i), leadSpeed: cars[i - 1]!.speed } : {}),
+        });
         veh.advisory = advice;
         if (advice.targetSpeed !== null) {
           // Drive the advice smoothly, but never closer than a normal driver would.

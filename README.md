@@ -2,6 +2,33 @@
 
 Stop-and-go traffic waves form because drivers only react to the car directly ahead. Each small brake tap grows into a jam behind. Slink recommends the steady average speed of the traffic ahead. If you hold that speed, you ride through the wave without braking.
 
+## Research notes (2026-12-11)
+
+Findings from the simulators. They are models, not real roads.
+
+- **Ring road** (no bottleneck): 5-10% Slink cars cut speed swings by about 70-80% and brakes by
+  about 70-95%. Data up to 60 s old barely matters there, because a ring's average speed is the
+  same everywhere.
+- **Highway with an on-ramp** (rush hour): the plain "average speed ahead" rule smooths waves but
+  slows the road (about 10% less throughput, much longer trips). Slink cars slow early and leave
+  gaps the merge can't use.
+- **Gap cap** (Slink cars may not leave more than k times a normal gap): k = 1.2 fixes the
+  highway (no throughput loss, about 20% fewer brakes) but removes the ring benefit. k = 6 keeps
+  the ring benefit but hurts the highway. One fixed k across both (4 seeds):
+
+  | k   | Ring 10% swing / brakes (base 9.1 mph / 163) | Highway 20% exits / travel / brakes (base 100% / 100% / 76) |
+  | --- | -------------------------------------------- | ----------------------------------------------------------- |
+  | 1.2 | 8.9 / 157                                    | 101% / 93% / 52                                             |
+  | 2   | 7.7 / 149                                    | 95% / 130% / 99                                             |
+  | 3   | 5.0 / 67                                     | 87% / 176% / 120                                            |
+  | 6   | 1.7 / 8                                      | 87% / 177% / 111                                            |
+
+- **Open question:** Slink probably needs to recognise the situation (a free-moving wave vs a
+  capacity bottleneck) or use a different principle. This is a product decision, not tuned yet.
+- **Data freshness matters on real roads:** on the highway, traffic data 30 s old loses much of
+  the benefit. That favours phone-to-phone or car-to-car data over slower traffic feeds.
+- **Fairness:** at 20% Slink, ramp drivers merge about 7% less often.
+
 ## Live links
 
 Every push to `main` rebuilds and publishes the site with GitHub Pages (see `.github/workflows/pages.yml`).

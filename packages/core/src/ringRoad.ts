@@ -55,7 +55,14 @@ export const DEFAULT_RING_CONFIG: RingRoadConfig = {
   dt: 0.1,
   seed: 1,
   human: DEFAULT_IDM,
-  slink: { ...DEFAULT_SLINK_CONFIG, horizon: 400 },
+  slink: {
+    ...DEFAULT_SLINK_CONFIG,
+    horizon: 400,
+    weightLength: 400 / 3,
+    // No bottleneck on a ring, and a tight gap cap (1.2-3) wrecks wave damping
+    // (10% Slink swing 1.7 -> 8.8 mph), so the cap is effectively off here.
+    maxGapFactor: 6,
+  },
 };
 
 export interface SimVehicle {
@@ -259,7 +266,18 @@ export class RingRoadSim {
       const controller = this.controllers.get(veh.id);
       if (veh.isSlink && controller) {
         const samples = probe ? this.samplesFromProbe(i, probe) : [];
-        const advice = controller.update({ now: this.time, dt, ownSpeed: veh.speed, samples });
+        const advice = controller.update({
+          now: this.time,
+          dt,
+          ownSpeed: veh.speed,
+          samples,
+          ...(n > 1
+            ? {
+                gapAhead: this.gap(veh.position, this.vehicles[l]!.position),
+                leadSpeed: this.vehicles[l]!.speed,
+              }
+            : {}),
+        });
         veh.advisory = advice;
         if (advice.targetSpeed !== null) {
           // Drive the advice smoothly, but never closer than a normal driver would.
