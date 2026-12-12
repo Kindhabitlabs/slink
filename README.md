@@ -4,7 +4,9 @@ Stop-and-go traffic waves form because drivers only react to the car directly ah
 
 ## Research notes (2026-12-11)
 
-Findings from the simulators. They are models, not real roads.
+Findings from the simulators. They are models, not real roads: none of this is evidence from
+real traffic. Highway travel times are on-road only (they exclude waiting to enter or merge) and
+mix mainline and ramp routes.
 
 - **Ring road** (no bottleneck): 5-10% Slink cars cut speed swings by about 70-80% and brakes by
   about 70-95%. Data up to 60 s old barely matters there, because a ring's average speed is the
@@ -12,8 +14,9 @@ Findings from the simulators. They are models, not real roads.
 - **Highway with an on-ramp** (rush hour): the plain "average speed ahead" rule smooths waves but
   slows the road (about 10% less throughput, much longer trips). Slink cars slow early and leave
   gaps the merge can't use.
-- **Gap cap** (Slink cars may not leave more than k times a normal gap): k = 1.2 fixes the
-  highway (no throughput loss, about 20% fewer brakes) but removes the ring benefit. k = 6 keeps
+- **Gap cap** (Slink cars may not leave more than k times a normal gap): in these simulation settings, k = 1.2
+  avoids the highway throughput loss (about 20% fewer brakes on the tuning seeds; on held-out
+  seeds travel time was +1.3% and brakes about 12% lower) but removes the ring benefit. k = 6 keeps
   the ring benefit but hurts the highway. One fixed k across both (4 seeds):
 
   | k   | Ring 10% swing / brakes (base 9.1 mph / 163) | Highway 20% exits / travel / brakes (base 100% / 100% / 76) |
@@ -25,8 +28,8 @@ Findings from the simulators. They are models, not real roads.
 
 - **Open question:** Slink probably needs to recognise the situation (a free-moving wave vs a
   capacity bottleneck) or use a different principle. This is a product decision, not tuned yet.
-- **Data freshness matters on real roads:** on the highway, traffic data 30 s old loses much of
-  the benefit. That favours phone-to-phone or car-to-car data over slower traffic feeds.
+- **Data freshness (simulated highway):** in the highway model, traffic data 30 s old loses much
+  of the benefit. Real roads are untested. If it holds there, it favours phone-to-phone or car-to-car data over slower traffic feeds.
 - **Fairness:** at 20% Slink, ramp drivers merge about 7% less often.
 
 ## Live links
