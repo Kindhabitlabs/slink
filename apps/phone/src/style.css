@@ -1,3 +1,5 @@
+@import '@slink/theme/theme.css';
+
 * {
   box-sizing: border-box;
 }
@@ -5,8 +7,8 @@ html,
 body {
   margin: 0;
   height: 100%;
-  background: #0b1220;
-  color: #f3f4f6;
+  background: var(--slink-bg);
+  color: var(--slink-fg);
   font-family: system-ui, sans-serif;
 }
 .screen {
@@ -22,6 +24,8 @@ body {
 h1 {
   font-size: 12vmin;
   margin: 8vh 0 0;
+  align-self: flex-start;
+  line-height: 1.15;
 }
 .warn {
   font-size: 6vmin;
@@ -31,19 +35,29 @@ h1 {
 button {
   font: inherit;
   color: inherit;
-  background: #1f2937;
-  border: 1px solid #374151;
+  background: var(--slink-surface);
+  border: 1px solid var(--slink-border);
   border-radius: 10px;
   padding: 10px 14px;
 }
 button.big {
   font-size: 6vmin;
   padding: 4vmin;
-  background: #2f80ed;
+  background: var(--slink-accent);
+  color: var(--slink-accent-fg);
   border: 0;
   font-weight: 700;
 }
+/* The driving screen is always dark and high-contrast, in both colour schemes. */
 #drive {
+  --slink-bg: #120b2e;
+  --slink-surface: #1e1442;
+  --slink-fg: #fbefff;
+  --slink-muted: #b9a8d3;
+  --slink-border: #3d2b72;
+  --slink-focus: #ffc53d;
+  background: var(--slink-bg);
+  color: var(--slink-fg);
   padding: 0;
   gap: 0;
   height: 100dvh;
@@ -73,7 +87,7 @@ button.big {
 .own span {
   font-size: min(12vh, 12vw);
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--slink-muted);
   font-variant-numeric: tabular-nums;
 }
 small {
@@ -94,26 +108,28 @@ small {
   font-weight: 800;
   font-size: min(14vh, 12vw);
   padding: 2vh 0;
-  color: #0b1220;
+  color: var(--slink-night);
 }
 .band.speedUp {
-  background: #1db954;
+  background: var(--slink-cue-speedup);
+  color: var(--slink-cue-speedup-fg);
 }
 .band.easeOff {
-  background: #f5c518;
+  background: var(--slink-cue-easeoff);
+  color: var(--slink-cue-easeoff-fg);
 }
 .band.hold {
-  background: #2f80ed;
-  color: #fff;
+  background: var(--slink-cue-hold);
+  color: var(--slink-cue-hold-fg);
 }
 .band.none {
-  background: #6b7280;
-  color: #fff;
+  background: var(--slink-cue-none);
+  color: var(--slink-cue-none-fg);
 }
 .status {
   padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
   font-size: 14px;
-  color: #9ca3af;
+  color: var(--slink-muted);
   text-align: center;
 }
 @media (orientation: landscape) {
@@ -140,7 +156,7 @@ small {
   font: inherit;
   padding: 8px;
   border-radius: 8px;
-  border: 1px solid #374151;
-  background: #111827;
+  border: 1px solid var(--slink-border);
+  background: var(--slink-surface);
   color: inherit;
 }

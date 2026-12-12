@@ -7,19 +7,37 @@
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #f5f6f8;
-        --card: #fff;
-        --fg: #15181e;
-        --muted: #5b6270;
-        --accent: #1f5fbf;
+        --bg: #fff5f8;
+        --card: #ffffff;
+        --fg: #1e1033;
+        --muted: #6a5a7e;
+        --accent: #c81d6b;
+        --border: #ecc9d9;
+        --gradient: linear-gradient(135deg, #ff2e88 0%, #ff8a3d 55%, #ffc53d 100%);
+        --glow:
+          radial-gradient(60% 50% at 80% 0%, rgba(255, 138, 61, 0.28), transparent 70%),
+          radial-gradient(70% 60% at 10% 0%, rgba(255, 46, 136, 0.18), transparent 70%);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0b111b;
-          --card: #151c28;
-          --fg: #eef1f5;
-          --muted: #a3acba;
-          --accent: #5b9bff;
+          --bg: #120b2e;
+          --card: #1e1442;
+          --fg: #fbefff;
+          --muted: #b9a8d3;
+          --accent: #ff4fa3;
+          --border: #3d2b72;
+          --glow:
+            radial-gradient(60% 50% at 80% 0%, rgba(255, 138, 61, 0.3), transparent 70%),
+            radial-gradient(70% 60% at 10% 0%, rgba(255, 46, 136, 0.28), transparent 70%);
+        }
+      }
+      :focus-visible {
+        outline: 3px solid #7b2fbe;
+        outline-offset: 2px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :focus-visible {
+          outline-color: #ffc53d;
         }
       }
       body {
@@ -30,8 +48,10 @@
           'Segoe UI',
           Roboto,
           sans-serif;
-        background: var(--bg);
+        background: var(--glow), var(--bg);
+        background-repeat: no-repeat;
         color: var(--fg);
+        min-height: 100vh;
       }
       main {
         max-width: 640px;
@@ -40,7 +60,14 @@
       }
       h1 {
         margin: 0 0 8px;
-        font-size: 2.2rem;
+        font-size: 2.6rem;
+        line-height: 1.2;
+        color: var(--accent);
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        width: fit-content;
       }
       p {
         color: var(--muted);
@@ -51,10 +78,13 @@
         margin-top: 16px;
         padding: 20px;
         border-radius: 12px;
-        background: var(--card);
+        border: 1px solid transparent;
+        border-left: 4px solid transparent;
+        background:
+          linear-gradient(var(--card), var(--card)) padding-box,
+          var(--gradient) border-box;
         color: var(--fg);
         text-decoration: none;
-        border: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
       }
       a.card strong {
         color: var(--accent);

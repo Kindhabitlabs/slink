@@ -1,0 +1,66 @@
+/* Slink "Sunset" theme tokens. */
+:root {
+  color-scheme: light dark;
+
+  /* Palette */
+  --slink-night: #120b2e;
+  --slink-violet: #4b1d7a;
+  --slink-purple: #7b2fbe;
+  --slink-magenta: #ff2e88;
+  --slink-pink: #ff6fb5;
+  --slink-orange: #ff8a3d;
+  --slink-gold: #ffc53d;
+  --slink-teal: #19d3c5;
+  --slink-sky: #4cc9f0;
+  --slink-gradient: linear-gradient(135deg, #ff2e88 0%, #ff8a3d 55%, #ffc53d 100%);
+
+  /* Advice cues */
+  --slink-cue-speedup: #12b886;
+  --slink-cue-speedup-fg: #120b2e;
+  --slink-cue-easeoff: #ffb020;
+  --slink-cue-easeoff-fg: #120b2e;
+  --slink-cue-hold: #2f66ee;
+  --slink-cue-hold-fg: #ffffff;
+  --slink-cue-none: #6b6280;
+  --slink-cue-none-fg: #ffffff;
+
+  /* Light scheme */
+  --slink-bg: #fff5f8;
+  --slink-surface: #ffffff;
+  --slink-surface-2: #fde8f0;
+  --slink-fg: #1e1033;
+  --slink-muted: #6a5a7e;
+  --slink-border: #ecc9d9;
+  --slink-accent: #c81d6b;
+  --slink-accent-fg: #ffffff;
+  --slink-accent-2: #ff8a3d;
+  --slink-focus: #7b2fbe;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --slink-bg: #120b2e;
+    --slink-surface: #1e1442;
+    --slink-surface-2: #2a1b5a;
+    --slink-fg: #fbefff;
+    --slink-muted: #b9a8d3;
+    --slink-border: #3d2b72;
+    --slink-accent: #ff4fa3;
+    --slink-accent-fg: #120b2e;
+    --slink-accent-2: #ff8a3d;
+    --slink-focus: #ffc53d;
+  }
+}
+
+.slink-gradient-text {
+  color: var(--slink-accent);
+  background: var(--slink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--slink-focus);
+  outline-offset: 2px;
+}

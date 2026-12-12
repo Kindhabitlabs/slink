@@ -26,12 +26,24 @@ const chunk = (type, data) => {
   return Buffer.concat([len, td, crc]);
 };
 
-/** A wavy line that settles into a straight one, on a dark rounded square. */
+/** A wavy line that settles into a straight one, in white on a rounded square with the brand gradient. */
 function render(size, rounded) {
   const S = 3; // supersampling per axis
   const raw = Buffer.alloc((size * 4 + 1) * size);
-  const bg = [11, 18, 32];
-  const fg = [29, 185, 84];
+  const fg = [255, 255, 255];
+  // brand gradient: magenta -> orange (55%) -> gold, along the diagonal
+  const stops = [
+    [0, [255, 46, 136]],
+    [0.55, [255, 138, 61]],
+    [1, [255, 197, 61]],
+  ];
+  const grad = (t) => {
+    const i = t < stops[1][0] ? 0 : 1;
+    const [t0, c0] = stops[i];
+    const [t1, c1] = stops[i + 1];
+    const f = Math.min(1, Math.max(0, (t - t0) / (t1 - t0)));
+    return c0.map((v, k) => v + (c1[k] - v) * f);
+  };
   const radius = rounded ? size * 0.19 : 0;
   const curveY = (x) => {
     const u = x / size; // 0..1
@@ -62,7 +74,8 @@ function render(size, rounded) {
           const cyv = curveY(px) * size;
           const slope = ((curveY(px + 1) - curveY(px - 1)) * size) / 2;
           const dist = Math.abs(py - cyv) / Math.sqrt(1 + slope * slope);
-          const c = dist < half && px > size * 0.1 && px < size * 0.9 ? fg : bg;
+          const c =
+            dist < half && px > size * 0.1 && px < size * 0.9 ? fg : grad((px + py) / (2 * size));
           r += c[0];
           g += c[1];
           b += c[2];
