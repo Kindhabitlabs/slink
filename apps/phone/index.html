@@ -36,31 +36,46 @@
     </section>
 
     <section id="settings" class="screen" hidden>
-      <h2>Settings <small>(change only when parked)</small></h2>
-      <label
-        >Data source
-        <select id="mode">
-          <option value="demo">Demo</option>
-          <option value="live">Live</option>
-        </select>
-      </label>
-      <div id="liveOpts">
-        <label class="row"><input type="checkbox" id="useTomTom" /> TomTom traffic</label>
-        <label class="row"
-          ><input type="checkbox" id="usePeers" /> Other Slink phones (peers)</label
-        >
-        <label>TomTom API key <input type="password" id="tomtomKey" autocomplete="off" /></label>
+      <header>
+        <h2 class="slink-gradient-text">Settings</h2>
+        <p>Change settings only when parked.</p>
+      </header>
+      <div class="slink-card">
         <label
-          >TomTom poll interval (seconds) <input type="number" id="tomtomInterval" min="10"
-        /></label>
-        <label
-          >Look-ahead distances (metres, comma separated) <input type="text" id="lookAhead"
-        /></label>
-        <label>Peer server URL <input type="text" id="serverUrl" /></label>
+          >Data source
+          <select id="mode">
+            <option value="demo">Demo</option>
+            <option value="live">Live</option>
+          </select>
+        </label>
+        <div id="liveOpts">
+          <label class="row"
+            >TomTom traffic<input class="slink-switch" type="checkbox" role="switch" id="useTomTom"
+          /></label>
+          <label class="row"
+            >Other Slink phones (peers)<input
+              class="slink-switch"
+              type="checkbox"
+              role="switch"
+              id="usePeers"
+          /></label>
+          <label>TomTom API key <input type="password" id="tomtomKey" autocomplete="off" /></label>
+          <label
+            >TomTom poll interval (seconds) <input type="number" id="tomtomInterval" min="10"
+          /></label>
+          <label
+            >Look-ahead distances (metres, comma separated) <input type="text" id="lookAhead"
+          /></label>
+          <label>Peer server URL <input type="text" id="serverUrl" /></label>
+        </div>
       </div>
-      <label>Max speed (mph) <input type="number" id="maxSpeed" min="10" max="100" /></label>
-      <label class="row"><input type="checkbox" id="voice" /> Voice prompts</label>
-      <button id="settingsDone" class="big">Done</button>
+      <div class="slink-card">
+        <label>Max speed (mph) <input type="number" id="maxSpeed" min="10" max="100" /></label>
+        <label class="row"
+          >Voice prompts<input class="slink-switch" type="checkbox" role="switch" id="voice"
+        /></label>
+      </div>
+      <button id="settingsDone" class="slink-btn">Done</button>
     </section>
 
     <script type="module" src="/src/main.ts"></script>
