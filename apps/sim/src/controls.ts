@@ -1,3 +1,4 @@
+import { enhanceRanges, setRangeValue } from '@slink/theme';
 import { SIM_DEFAULTS as D } from './config';
 
 export interface Settings {
@@ -88,9 +89,13 @@ export function setupControls(h: ControlHandlers): Settings {
     simSpeed: D.simSpeed,
     carCount: D.carCount,
   };
-  const outs: { spec: Spec; out: HTMLElement }[] = [];
+  const outs: { spec: Spec; out: HTMLElement; input: HTMLInputElement }[] = [];
   const refresh = () =>
-    outs.forEach(({ spec, out }) => (out.textContent = spec.fmt(s[spec.key], s)));
+    outs.forEach(({ spec, out, input }) => {
+      const text = spec.fmt(s[spec.key], s);
+      out.textContent = text;
+      input.setAttribute('aria-valuetext', text);
+    });
 
   for (const spec of SPECS) {
     const input = document.getElementById(spec.id) as HTMLInputElement;
@@ -98,8 +103,8 @@ export function setupControls(h: ControlHandlers): Settings {
     input.min = String(spec.min);
     input.max = String(spec.max);
     input.step = String(spec.step);
-    input.value = String(s[spec.key]);
-    outs.push({ spec, out });
+    setRangeValue(input, s[spec.key], { emit: false });
+    outs.push({ spec, out, input });
     input.addEventListener('input', () => {
       s[spec.key] = Number(input.value);
       refresh();
@@ -109,6 +114,7 @@ export function setupControls(h: ControlHandlers): Settings {
     // Car count re-runs the warm-up, so only apply when the user lets go.
     if (spec.kind === 'cars') input.addEventListener('change', () => h.onCarCount(s));
   }
+  enhanceRanges();
   refresh();
 
   const pause = document.getElementById('btn-pause') as HTMLButtonElement;

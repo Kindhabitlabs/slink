@@ -1,12 +1,10 @@
 @import './simulator.css';
 :root {
   --road: #a996bd;
-  --better: #d4f7ef;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --road: #7d6597;
-    --better: #154448;
   }
 }
 header,
@@ -53,9 +51,6 @@ h2 {
 }
 .panel,
 .card {
-  background: var(--slink-surface);
-  border: 1px solid var(--slink-border);
-  border-radius: 19px;
   padding: 18px;
   min-width: 0;
 }
@@ -171,7 +166,8 @@ thead th {
   font-weight: 700;
 }
 td.better {
-  background: var(--better);
+  background: var(--slink-good-bg);
+  color: var(--slink-good-fg);
   font-weight: 700;
 }
 .muted {
@@ -179,48 +175,9 @@ td.better {
   font-size: 14px;
   margin: 8px 0 0;
 }
-.ctl {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2px 12px;
-  margin-bottom: 12px;
-}
-.ctl label {
-  font-weight: 600;
-}
-.ctl output {
-  grid-column: 2;
-  grid-row: 1;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-.ctl input {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  width: 100%;
-  accent-color: var(--slink-accent);
-}
-.ctl small {
-  grid-column: 1 / -1;
-  color: var(--slink-muted);
-}
 .btns {
   display: flex;
   gap: 8px;
-}
-button {
-  font: inherit;
-  padding: 8px 18px;
-  border-radius: 8px;
-  border: 1px solid var(--slink-border);
-  background: var(--slink-accent);
-  color: var(--slink-accent-fg);
-  cursor: pointer;
-}
-button:focus-visible,
-input:focus-visible {
-  outline: 3px solid var(--slink-accent);
-  outline-offset: 2px;
 }
 .nums {
   display: flex;
@@ -307,11 +264,11 @@ input:focus-visible {
     font-size: 13px;
     padding: 7px 3px;
   }
-  .ctl {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .ctl input {
-    min-width: 0;
-    margin-inline: 0;
-  }
+}
+
+.btns .slink-btn {
+  min-height: 44px;
+}
+.slink-hint {
+  display: block;
 }

@@ -63,3 +63,25 @@ nav a {
     font-size: 12px;
   }
 }
+
+.slink-field__row .slink-value {
+  flex-shrink: 0;
+}
+.slink-field__row label {
+  min-width: 0;
+}
+@media (max-width: 420px) {
+  .slink-field__row label {
+    font-size: 14px;
+  }
+  .slink-field__row {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+}
+/* Keep the keyboard outline clear of labels and hint text. */
+.slink-field .slink-range:focus-visible {
+  outline-width: 2px;
+  outline-offset: -1px;
+  border-radius: 8px;
+}

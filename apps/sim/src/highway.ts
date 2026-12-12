@@ -1,4 +1,4 @@
-import { PALETTE } from '@slink/theme';
+import { enhanceRanges, PALETTE } from '@slink/theme';
 import {
   advance,
   type Car,
@@ -20,14 +20,16 @@ ctx.scale(2, 2);
 const get = (id: string) => document.getElementById(id)!;
 function slider(id: string, unit: string) {
   const input = get(id) as HTMLInputElement;
-  const output = input.closest('label')!.querySelector('output')!;
+  const output = get(id + '-out') as HTMLOutputElement;
   function update() {
     output.value = input.value + unit;
+    input.setAttribute('aria-valuetext', output.value);
   }
   input.addEventListener('input', update);
   update();
   return input;
 }
+enhanceRanges();
 const mainFlow = slider('main-flow', ' cars/h');
 const rampFlow = slider('ramp-flow', ' cars/h');
 const exitShare = slider('exit-share', '%');

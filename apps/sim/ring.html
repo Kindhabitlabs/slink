@@ -21,13 +21,13 @@
         </p>
       </div>
       <div class="btns">
-        <button id="btn-pause" type="button">Pause</button
-        ><button id="btn-reset" type="button">Reset</button>
+        <button class="slink-btn" id="btn-pause" type="button">Pause</button
+        ><button class="slink-btn slink-btn--ghost" id="btn-reset" type="button">Reset</button>
       </div>
     </header>
     <main>
       <section class="pair">
-        <article class="panel" aria-labelledby="h-normal">
+        <article class="slink-card panel" aria-labelledby="h-normal">
           <h2 id="h-normal">Normal traffic</h2>
           <div class="ring-display">
             <canvas
@@ -50,7 +50,7 @@
             <span class="ax ax-x">Last 3 min →</span><span class="ax ax-y">position on road</span>
           </div>
         </article>
-        <article class="panel" aria-labelledby="h-slink">
+        <article class="slink-card panel" aria-labelledby="h-slink">
           <h2 id="h-slink">With Slink</h2>
           <div class="ring-display">
             <canvas
@@ -82,7 +82,7 @@
         <span class="key"><i class="k-brake"></i> braking</span>
       </div>
 
-      <section class="card">
+      <section class="slink-card card">
         <h2>Results since reset</h2>
         <table>
           <thead>
@@ -98,44 +98,57 @@
       </section>
 
       <section class="two">
-        <div class="card">
+        <div class="slink-card card">
           <h2>Controls</h2>
-          <div class="ctl">
-            <label for="c-slink">Slink cars</label><input type="range" id="c-slink" /><output
-              id="c-slink-out"
-            ></output>
+          <div class="slink-field">
+            <div class="slink-field__row">
+              <label for="c-slink">Slink cars</label
+              ><output for="c-slink" class="slink-value" id="c-slink-out"></output>
+            </div>
+            <input class="slink-range" type="range" id="c-slink" />
           </div>
-          <div class="ctl">
-            <label for="c-delay">Traffic data age</label><input type="range" id="c-delay" /><output
-              id="c-delay-out"
-            ></output>
-            <small
+          <div class="slink-field">
+            <div class="slink-field__row">
+              <label for="c-delay">Traffic data age</label
+              ><output for="c-delay" class="slink-value" id="c-delay-out"></output>
+            </div>
+            <input class="slink-range" type="range" id="c-delay" />
+            <small class="slink-hint"
               >Applies to Slink cars. Past 90 s the data is too old and Slink falls back to normal
               driving.</small
             >
           </div>
-          <div class="ctl">
-            <label for="c-jitter">Driver jitter</label><input type="range" id="c-jitter" /><output
-              id="c-jitter-out"
-            ></output>
+          <div class="slink-field">
+            <div class="slink-field__row">
+              <label for="c-jitter">Driver jitter</label
+              ><output for="c-jitter" class="slink-value" id="c-jitter-out"></output>
+            </div>
+            <input class="slink-range" type="range" id="c-jitter" />
           </div>
-          <div class="ctl">
-            <label for="c-cutin">Lane changers cutting into gaps</label
-            ><input type="range" id="c-cutin" /><output id="c-cutin-out"></output>
+          <div class="slink-field">
+            <div class="slink-field__row">
+              <label for="c-cutin">Lane cut-ins</label
+              ><output for="c-cutin" class="slink-value" id="c-cutin-out"></output>
+            </div>
+            <input class="slink-range" type="range" id="c-cutin" />
           </div>
-          <div class="ctl">
-            <label for="c-speed">Simulation speed</label><input type="range" id="c-speed" /><output
-              id="c-speed-out"
-            ></output>
+          <div class="slink-field">
+            <div class="slink-field__row">
+              <label for="c-speed">Simulation speed</label
+              ><output for="c-speed" class="slink-value" id="c-speed-out"></output>
+            </div>
+            <input class="slink-range" type="range" id="c-speed" />
           </div>
-          <div class="ctl">
-            <label for="c-cars">Cars on the road</label><input type="range" id="c-cars" /><output
-              id="c-cars-out"
-            ></output>
-            <small>Restarts both simulations.</small>
+          <div class="slink-field">
+            <div class="slink-field__row">
+              <label for="c-cars">Cars on the road</label
+              ><output for="c-cars" class="slink-value" id="c-cars-out"></output>
+            </div>
+            <input class="slink-range" type="range" id="c-cars" />
+            <small class="slink-hint">Restarts both simulations.</small>
           </div>
         </div>
-        <div class="card">
+        <div class="slink-card card">
           <h2>Slink car dashboard</h2>
           <p id="dash-empty" class="muted" hidden>No Slink cars</p>
           <div id="dash-body">
@@ -154,7 +167,7 @@
         </div>
       </section>
 
-      <section class="card explain">
+      <section class="slink-card card explain">
         <h2>What am I looking at?</h2>
         <p>
           Each dot is a car on a looping road. Drivers only watch the car right in front, so one tap

@@ -18,12 +18,19 @@
           <h1 class="slink-gradient-text">Highway interchange</h1>
         </div>
         <div class="tools">
-          <button id="reset" aria-label="Reset simulation" title="Reset simulation">↺</button
-          ><button id="rate" title="Change playback speed">1×</button
-          ><button id="pause">Ⅱ &nbsp; Pause</button>
+          <button
+            class="slink-btn slink-btn--ghost slink-btn--icon"
+            id="reset"
+            aria-label="Reset simulation"
+            title="Reset simulation"
+          >
+            ↺</button
+          ><button class="slink-btn slink-btn--ghost" id="rate" title="Change playback speed">
+            1×</button
+          ><button class="slink-btn" id="pause">Ⅱ &nbsp; Pause</button>
         </div>
       </header>
-      <section>
+      <section class="slink-card">
         <div
           class="map"
           tabindex="0"
@@ -41,27 +48,69 @@
         </footer>
       </section>
       <div class="grid">
-        <section>
-          <h2>Traffic demand</h2>
-          <label
-            >Main highway <output></output
-            ><input id="main-flow" type="range" min="600" max="4400" step="100" value="3100"
-          /></label>
-          <label
-            >On-ramp <output></output
-            ><input id="ramp-flow" type="range" min="0" max="1600" step="50" value="900"
-          /></label>
-          <label
-            >Exit share of right lane <output></output
-            ><input id="exit-share" type="range" min="0" max="100" step="5" value="25"
-          /></label>
+        <section class="slink-card">
+          <h2 class="slink-card__title">Traffic demand</h2>
+          <div class="slink-field">
+            <div class="slink-field__row">
+              <label for="main-flow">Main highway</label
+              ><output for="main-flow" class="slink-value" id="main-flow-out"></output>
+            </div>
+            <input
+              class="slink-range"
+              type="range"
+              id="main-flow"
+              min="600"
+              max="4400"
+              step="100"
+              value="3100"
+            />
+          </div>
+          <div class="slink-field">
+            <div class="slink-field__row">
+              <label for="ramp-flow">On-ramp</label
+              ><output for="ramp-flow" class="slink-value" id="ramp-flow-out"></output>
+            </div>
+            <input
+              class="slink-range"
+              type="range"
+              id="ramp-flow"
+              min="0"
+              max="1600"
+              step="50"
+              value="900"
+            />
+          </div>
+          <div class="slink-field">
+            <div class="slink-field__row">
+              <label for="exit-share">Exit share of right lane</label
+              ><output for="exit-share" class="slink-value" id="exit-share-out"></output>
+            </div>
+            <input
+              class="slink-range"
+              type="range"
+              id="exit-share"
+              min="0"
+              max="100"
+              step="5"
+              value="25"
+            />
+          </div>
         </section>
-        <section>
-          <h2>Live traffic</h2>
+        <section class="slink-card">
+          <h2 class="slink-card__title">Live traffic</h2>
           <div class="stats">
-            <div>Highway speed<strong id="speed"></strong></div>
-            <div>Ramp queue<strong id="queue"></strong></div>
-            <div>On highway<strong id="count"></strong></div>
+            <div class="slink-stat">
+              <span class="slink-stat__label">Highway speed</span
+              ><strong class="slink-stat__value" id="speed"></strong>
+            </div>
+            <div class="slink-stat">
+              <span class="slink-stat__label">Ramp queue</span
+              ><strong class="slink-stat__value" id="queue"></strong>
+            </div>
+            <div class="slink-stat">
+              <span class="slink-stat__label">On highway</span
+              ><strong class="slink-stat__value" id="count"></strong>
+            </div>
           </div>
           <p>Average highway speed · last 60 seconds</p>
           <svg

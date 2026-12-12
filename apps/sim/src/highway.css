@@ -1,24 +1,16 @@
 @import './simulator.css';
 header,
 .tools,
-footer,
-.stats {
+footer {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-button {
-  font: 600 14px system-ui;
-  color: var(--slink-fg);
-  padding: 10px 16px;
-  border-radius: 10px;
 }
 main {
   width: min(92%, 1160px);
   margin: 32px auto;
 }
-header,
-.stats {
+header {
   justify-content: space-between;
 }
 header {
@@ -36,32 +28,18 @@ h1 {
   margin: 4px 0 0;
   width: fit-content;
 }
-button,
-section {
-  border: 1px solid var(--slink-border);
-  background: var(--slink-surface);
-  box-shadow: 0 4px 16px #26052e0a;
-}
-button {
-  cursor: pointer;
-  height: 44px;
-  min-width: 52px;
-}
-button:hover {
-  box-shadow: 0 0 0 2px var(--slink-focus);
-}
 #pause {
-  background: var(--slink-accent);
-  color: var(--slink-accent-fg);
-  border-color: transparent;
-  width: 115px;
+  min-width: 110px;
 }
 #reset {
-  font-size: 21px;
-  padding: 4px;
+  font-size: 23px;
 }
-section {
-  border-radius: 19px;
+.tools .slink-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+main > .slink-card {
+  padding: 0;
   overflow: hidden;
 }
 .map {
@@ -114,46 +92,42 @@ b {
   gap: 20px;
   margin-top: 20px;
 }
-.grid section {
-  padding: 22px 26px;
+.grid > .slink-card {
+  min-width: 0;
 }
-h2 {
-  font-size: 19px;
-  letter-spacing: -0.5px;
-  margin: 0 0 18px;
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
-label,
-.stats,
-p {
-  font-size: 14px;
-  color: var(--slink-muted);
+.stats .slink-stat {
+  justify-content: space-between;
 }
-label,
-input,
-.stats strong {
-  display: block;
+.stats .slink-stat__value {
+  font-size: clamp(19px, 2.1vw, 27px);
 }
-output {
-  float: right;
-  color: var(--slink-fg);
-  font-weight: 650;
+.grid .slink-field {
+  margin: 0 0 6px;
 }
-input {
-  width: 100%;
-  margin: 8px 0 14px;
-  accent-color: var(--slink-accent);
-  cursor: pointer;
-}
-label:last-child input {
+.grid .slink-field:last-child {
   margin-bottom: 0;
 }
-.stats strong {
-  font-size: 26px;
-  color: var(--slink-fg);
-  margin-top: 4px;
-}
 p {
+  color: var(--slink-muted);
+  font-size: 14px;
   margin: 20px 0 8px;
+}
+@media (max-width: 960px) {
+  .stats {
+    gap: 6px;
+  }
+  .stats .slink-stat {
+    padding: 12px 8px;
+  }
+  .stats .slink-stat__label {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
 }
 @media (max-width: 760px) {
   .grid {
@@ -170,12 +144,6 @@ p {
   .grid section {
     padding: 18px;
   }
-  .stats strong {
-    font-size: 19px;
-  }
-  .stats {
-    font-size: 12px;
-  }
 }
 
 @media (max-width: 420px) {
@@ -184,9 +152,6 @@ p {
   }
   footer span {
     gap: 4px;
-  }
-  .stats {
-    flex-wrap: wrap;
   }
 }
 .pan-hint {
@@ -200,5 +165,16 @@ p {
     text-align: center;
     padding: 6px;
     font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .grid .slink-card {
+    padding: 12px;
+  }
+  .stats .slink-stat__value {
+    font-size: 16px;
+  }
+  .tools {
+    gap: 8px;
   }
 }
