@@ -1,4 +1,4 @@
-import { enhanceRanges, PALETTE } from '@slink/theme';
+import { enhanceRanges, PALETTE, setRangeValue } from '@slink/theme';
 import {
   advance,
   type Car,
@@ -27,12 +27,41 @@ function slider(id: string, unit: string) {
   }
   input.addEventListener('input', update);
   update();
-  return input;
+  return { input, update };
 }
 enhanceRanges();
 const mainFlow = slider('main-flow', ' cars/h');
 const rampFlow = slider('ramp-flow', ' cars/h');
 const exitShare = slider('exit-share', '%');
+const presets = [
+  { id: 'light', main: 1400, ramp: 300, exit: 15 },
+  { id: 'commuter', main: 3100, ramp: 900, exit: 25 },
+  { id: 'rush', main: 4400, ramp: 1600, exit: 35 },
+];
+function syncPresets() {
+  for (const { id, main, ramp, exit } of presets) {
+    const matches =
+      mainFlow.input.valueAsNumber === main &&
+      rampFlow.input.valueAsNumber === ramp &&
+      exitShare.input.valueAsNumber === exit;
+    get(id).setAttribute('aria-pressed', String(matches));
+  }
+}
+for (const field of [mainFlow, rampFlow, exitShare])
+  field.input.addEventListener('input', syncPresets);
+for (const { id, main, ramp, exit } of presets) {
+  get(id).onclick = () => {
+    setRangeValue(mainFlow.input, main, { emit: false });
+    setRangeValue(rampFlow.input, ramp, { emit: false });
+    setRangeValue(exitShare.input, exit, { emit: false });
+    mainFlow.update();
+    rampFlow.update();
+    exitShare.update();
+    syncPresets();
+    reset();
+  };
+}
+syncPresets();
 let cars: Car[] = [],
   clock = 0,
   seed = 1,
@@ -48,7 +77,7 @@ function tick(dt: number) {
   clock += dt;
   for (let lane = 0; lane < 3; lane++) {
     arrivals[lane] +=
-      (dt * (lane === 2 ? rampFlow.valueAsNumber : mainFlow.valueAsNumber / 2)) / 3600;
+      (dt * (lane === 2 ? rampFlow.input.valueAsNumber : mainFlow.input.valueAsNumber / 2)) / 3600;
     if (arrivals[lane] >= 1 && !cars.some((c) => c.lane === lane && c.x < 35)) {
       arrivals[lane]--;
       cars.push({
@@ -56,7 +85,7 @@ function tick(dt: number) {
         x: -20,
         v: spawnSpeed(lane, -20, cars),
         enter: lane === 2,
-        exit: lane === 1 && random() * 100 < exitShare.valueAsNumber,
+        exit: lane === 1 && random() * 100 < exitShare.input.valueAsNumber,
       });
     }
   }
@@ -75,13 +104,13 @@ function metrics() {
   get('time').textContent = new Date(clock * 1000).toISOString().slice(11, 19);
   history.push(mph);
   if (history.length > 60) history.shift();
+  const plotY = (speed: number) => 96 - (92 * speed) / 70;
+  document.querySelector('#plot-marker')!.setAttribute('d', `M499.99 ${plotY(mph)}h.01`);
   document
-    .querySelector('polyline')!
+    .querySelector('#plot polyline')!
     .setAttribute(
       'points',
-      history
-        .map((v, i) => ((60 - history.length + i) * 500) / 59 + ',' + (64 - v * 0.9))
-        .join(' '),
+      history.map((v, i) => ((60 - history.length + i) * 500) / 59 + ',' + plotY(v)).join(' '),
     );
 }
 function box(x: number, y: number, w: number, h: number, r: number, color: string) {

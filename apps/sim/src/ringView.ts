@@ -59,15 +59,22 @@ export class RingView {
         if (v.isSlink !== slink) continue;
         const [x, y] = at(v.position);
         ctx.beginPath();
-        ctx.arc(x, y, (slink ? 6.5 : 4) * u, 0, Math.PI * 2);
+        if (slink) {
+          // A diamond stays distinct even when two cars have the same speed.
+          const r = 9 * u;
+          ctx.moveTo(x, y - r);
+          ctx.lineTo(x + r, y);
+          ctx.lineTo(x, y + r);
+          ctx.lineTo(x - r, y);
+          ctx.closePath();
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 5 * u;
+          ctx.strokeStyle = '#120b2e';
+          ctx.stroke();
+        } else ctx.arc(x, y, 4 * u, 0, Math.PI * 2);
         ctx.fillStyle = speedColor(v.speed);
         ctx.fill();
         if (slink) {
-          ctx.lineWidth = 2 * u;
-          ctx.strokeStyle = '#000';
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(x, y, 8.5 * u, 0, Math.PI * 2);
           ctx.lineWidth = 2 * u;
           ctx.strokeStyle = '#fff';
           ctx.stroke();

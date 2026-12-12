@@ -178,3 +178,46 @@ p {
     gap: 8px;
   }
 }
+
+#presets {
+  display: flex;
+}
+#presets button {
+  flex: 1;
+  padding: 0 4px;
+  min-height: 38px;
+  white-space: nowrap;
+}
+.grid .slink-hint {
+  margin: 10px 0 15px;
+}
+.grid .slink-hint:last-child {
+  margin-bottom: 0;
+}
+.speed-chart {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin: 12px 6px 18px 0;
+}
+.speed-chart div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  color: var(--slink-muted);
+  font-size: 12px;
+}
+#plot {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  height: 110px;
+  overflow: visible;
+  margin-block: 4px;
+}
+@media (max-width: 380px) {
+  #presets button {
+    font-size: 12px;
+  }
+}

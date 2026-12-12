@@ -50,6 +50,12 @@
       <div class="grid">
         <section class="slink-card">
           <h2 class="slink-card__title">Traffic demand</h2>
+          <div id="presets" role="group" class="slink-segmented" aria-label="Traffic presets">
+            <button type="button" id="light" aria-pressed="false">Light</button>
+            <button type="button" id="commuter" aria-pressed="true">Commuter</button>
+            <button type="button" id="rush" aria-pressed="false">Rush hour</button>
+          </div>
+          <p class="slink-hint">A preset restarts traffic. Sliders adjust it as it runs.</p>
           <div class="slink-field">
             <div class="slink-field__row">
               <label for="main-flow">Main highway</label
@@ -113,20 +119,41 @@
             </div>
           </div>
           <p>Average highway speed · last 60 seconds</p>
-          <svg
-            id="plot"
-            viewBox="0 0 500 65"
-            role="img"
-            aria-label="Speed history from zero to 70 miles per hour"
-          >
-            <path stroke="var(--slink-border)" d="M0 2H500 M0 32H500 M0 64H500" />
-            <polyline stroke="var(--slink-accent)" stroke-width="3" fill="none" />
-          </svg>
+          <div class="speed-chart">
+            <div aria-hidden="true"><span>70 mph</span><span>35</span><span>0</span></div>
+            <svg
+              id="plot"
+              viewBox="0 0 500 100"
+              preserveAspectRatio="none"
+              role="img"
+              aria-label="Speed history from zero to 70 miles per hour"
+            >
+              <path stroke="var(--slink-border)" d="M0 4H500 M0 50H500 M0 96H500" />
+              <polyline
+                stroke="var(--slink-accent)"
+                stroke-width="3"
+                vector-effect="non-scaling-stroke"
+                fill="none"
+              />
+              <path
+                id="plot-marker"
+                d="M499.99 96h.01"
+                stroke="var(--slink-accent)"
+                stroke-width="10"
+                stroke-linecap="round"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+          </div>
+          <p class="slink-hint">
+            Ramp queue counts cars moving below 7.8 mph on the ramp and those waiting to enter it.
+          </p>
         </section>
       </div>
       <p>
         Illustrative traffic model · Try increasing on-ramp demand to see the right lane slow down.
-        For a comparison with Slink enabled, open the <a href="./ring.html">ring road</a>.
+        For a separate ring-road simulation, open
+        <a href="./ring.html">Compare with Slink</a>.
       </p>
     </main>
     <script type="module" src="./src/highway.ts"></script>

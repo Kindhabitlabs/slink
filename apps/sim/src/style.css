@@ -139,10 +139,13 @@ h2 {
   vertical-align: -2px;
   margin-right: 4px;
 }
-.k-slink {
-  background: #888;
-  border: 2px solid #000;
-  outline: 2px solid #fff;
+.key .k-slink {
+  background: var(--slink-violet);
+  border-radius: 2px;
+  border: 2px solid #fff;
+  outline: 2px solid var(--slink-night);
+  transform: rotate(45deg);
+  margin-inline: 4px 8px;
 }
 .k-brake {
   background: rgba(255, 40, 40, 0.8);
