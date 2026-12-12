@@ -57,13 +57,13 @@ export interface HighwayConfig {
 export const DEFAULT_HIGHWAY_CONFIG: HighwayConfig = {
   roadLength: 3000,
   carLength: 5,
-  inflowPerHour: 1200, // main road demand; fine on its own
+  inflowPerHour: 1600, // main road demand; with the ramp it exceeds merge capacity (rush hour)
   rampPosition: 2000,
   mergeZoneLength: 200,
   // Ramp demand. Together (1500/h) they slightly exceed what the road carries
   // past the ramp with short-gap merging (~1450/h), so a jam builds upstream.
   // At 1450/h or less the road stays free-flowing; the edge is sharp.
-  rampInflowPerHour: 300,
+  rampInflowPerHour: 500,
   slinkFraction: 0,
   dataDelay: 0,
   dataInterval: 1,
@@ -125,6 +125,14 @@ interface History {
   pos: Float64Array;
   v: Float64Array;
   head: number;
+  /** How many real samples have been recorded (capped at the buffer length). */
+  filled: number;
+}
+
+/** Index of the sample `stepsBack` steps before the newest one. */
+function histIndex(h: History, stepsBack: number): number {
+  const len = h.pos.length;
+  return (((h.head - stepsBack) % len) + len) % len;
 }
 
 /** Gap used for a car with nothing ahead. */
@@ -284,6 +292,7 @@ export class HighwaySim {
       h.head = (h.head + 1) % h.pos.length;
       h.pos[h.head] = veh.position;
       h.v[h.head] = veh.speed;
+      h.filled = Math.min(h.filled + 1, h.pos.length);
     }
 
     // 2. Traffic feed: a snapshot every dataInterval seconds.
@@ -299,15 +308,18 @@ export class HighwaySim {
     const accel = new Float64Array(n);
     for (let i = 0; i < n; i++) {
       const veh = cars[i]!;
+      // Both cars are read at the SAME past moment: the reaction delay, or less
+      // if either car only just entered the road (it has no older history).
       const me = this.histories.get(veh.id)!;
-      const myIdx = (me.head + 1) % me.pos.length;
+      const lh = i > 0 ? this.histories.get(cars[i - 1]!.id)! : null;
+      const back = Math.min(histLen - 1, me.filled - 1, lh ? lh.filled - 1 : Infinity);
+      const myIdx = histIndex(me, back);
       const myPos = me.pos[myIdx]!;
       const myV = me.v[myIdx]!;
       let gap = FREE_ROAD;
       let leadV = myV;
-      if (i > 0) {
-        const lh = this.histories.get(cars[i - 1]!.id)!;
-        const li = (lh.head + 1) % lh.pos.length;
+      if (lh) {
+        const li = histIndex(lh, back);
         gap = lh.pos[li]! - c.carLength - myPos;
         leadV = lh.v[li]!;
       }
@@ -441,7 +453,13 @@ export class HighwaySim {
           ? Math.min(leader.speed, follower.speed)
           : (leader?.speed ?? follower?.speed ?? c.entrySpeed);
       const needAhead = c.human.minGap + half * speed;
-      const needBehind = follower ? c.human.minGap + half * follower.speed : 0;
+      // Behind: also leave room for the follower to slow to the new car's speed.
+      const closing = follower ? Math.max(0, follower.speed - speed) : 0;
+      const needBehind = follower
+        ? c.human.minGap +
+          half * follower.speed +
+          (follower.speed * closing) / (2 * Math.sqrt(c.human.maxAccel * c.human.comfortDecel))
+        : 0;
       // Front bumper of the new car may lie in [lo, hi].
       const lo = Math.max(zoneLo, follower ? follower.position + c.carLength + needBehind : zoneLo);
       const hi = Math.min(zoneHi, leader ? leader.position - c.carLength - needAhead : zoneHi);
@@ -449,10 +467,8 @@ export class HighwaySim {
       const gapSize =
         (leader ? leader.position - c.carLength : zoneHi) - (follower?.position ?? zoneLo);
       if (gapSize <= bestGap) continue;
-      const mid =
-        follower && leader
-          ? (follower.position + c.carLength + leader.position) / 2
-          : (lo + hi) / 2;
+      // Front bumper at the midpoint of the two front bumpers = equal gaps both sides.
+      const mid = follower && leader ? (follower.position + leader.position) / 2 : (lo + hi) / 2;
       bestGap = gapSize;
       bestX = clamp(mid, lo, hi);
       bestSpeed = speed;
@@ -485,6 +501,7 @@ export class HighwaySim {
       pos: new Float64Array(histLen).fill(x),
       v: new Float64Array(histLen).fill(speed),
       head: 0,
+      filled: 0, // the insertion fill is not a real sample; the next step records one
     });
     if (isSlink) this.controllers.set(veh.id, new SlinkController(c.slink));
   }
