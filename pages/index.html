@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slink</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f5f6f8;
+        --card: #fff;
+        --fg: #15181e;
+        --muted: #5b6270;
+        --accent: #1f5fbf;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b111b;
+          --card: #151c28;
+          --fg: #eef1f5;
+          --muted: #a3acba;
+          --accent: #5b9bff;
+        }
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 48px 20px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 2.2rem;
+      }
+      p {
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      a.card {
+        display: block;
+        margin-top: 16px;
+        padding: 20px;
+        border-radius: 12px;
+        background: var(--card);
+        color: var(--fg);
+        text-decoration: none;
+        border: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+      }
+      a.card strong {
+        color: var(--accent);
+        font-size: 1.15rem;
+      }
+      a.card span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Slink</h1>
+      <p>
+        Stop-and-go traffic stretches and squeezes like a slinky because drivers only react to the
+        car right in front. Slink recommends the steady speed of traffic ahead, so you ride through
+        the wave without braking.
+      </p>
+      <a class="card" href="./sim/">
+        <strong>Traffic wave simulator →</strong>
+        <span>Watch waves form, then see a few Slink cars calm them.</span>
+      </a>
+      <a class="card" href="./phone/">
+        <strong>Phone app (prototype) →</strong>
+        <span>Advisory only. Test as a passenger first. Never touch the phone while driving.</span>
+      </a>
+    </main>
+  </body>
+</html>
