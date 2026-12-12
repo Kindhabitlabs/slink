@@ -1,0 +1,29 @@
+{
+  "name": "slink",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "server"
+  ],
+  "scripts": {
+    "sim": "npm run dev -w @slink/sim",
+    "phone": "npm run dev -w @slink/phone",
+    "server": "npm run dev -w @slink/server",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "benchmark": "tsx packages/core/scripts/benchmark.ts",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

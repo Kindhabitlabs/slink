@@ -1,0 +1,262 @@
+:root {
+  --bg: #f5f6f8;
+  --card: #fff;
+  --fg: #1a1d21;
+  --muted: #5a6370;
+  --border: #d9dde3;
+  --road: #cfd4db;
+  --better: #d6f0dd;
+  --accent: #1f5fbf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a;
+    --card: #1e2227;
+    --fg: #eceef1;
+    --muted: #9aa4b1;
+    --border: #343a42;
+    --road: #3a4048;
+    --better: #1d4a2c;
+    --accent: #6ea8ff;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+header,
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+header {
+  padding-top: 20px;
+}
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+header p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+.pair,
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.panel,
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+.card {
+  margin-top: 16px;
+}
+.pair .panel {
+  text-align: center;
+}
+.ring {
+  --road: var(--road);
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+  display: block;
+  margin: 0 auto 8px;
+}
+.ts-wrap {
+  position: relative;
+  padding: 0 0 22px 22px;
+}
+.ts {
+  width: 100%;
+  height: 180px;
+  display: block;
+  border-radius: 4px;
+  image-rendering: pixelated;
+}
+.ax {
+  position: absolute;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ax-x {
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.ax-y {
+  top: 50%;
+  left: 0;
+  transform-origin: left top;
+  transform: rotate(-90deg) translate(-50%, 0);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.legend .bar {
+  width: 160px;
+  height: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.key i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+.k-slink {
+  background: #888;
+  border: 2px solid #000;
+  outline: 2px solid #fff;
+}
+.k-brake {
+  background: rgba(255, 40, 40, 0.8);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+th:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+thead th {
+  font-weight: 700;
+}
+td.better {
+  background: var(--better);
+  font-weight: 700;
+}
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+.ctl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  margin-bottom: 12px;
+}
+.ctl label {
+  font-weight: 600;
+}
+.ctl output {
+  grid-column: 2;
+  grid-row: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ctl input {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.ctl small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+.btns {
+  display: flex;
+  gap: 8px;
+}
+button {
+  font: inherit;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.nums {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.nums > div {
+  display: flex;
+  flex-direction: column;
+}
+.lbl {
+  color: var(--muted);
+  font-size: 14px;
+}
+.big {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  display: inline;
+}
+.unit {
+  color: var(--muted);
+}
+.band {
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+[hidden] {
+  display: none !important;
+}
+.explain p {
+  margin: 0 0 8px;
+  max-width: 70ch;
+}
+.explain {
+  margin-bottom: 32px;
+}
+@media (max-width: 760px) {
+  .pair,
+  .two {
+    grid-template-columns: 1fr;
+  }
+}

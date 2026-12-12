@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0b1220;
+  color: #f3f4f6;
+  font-family: system-ui, sans-serif;
+}
+.screen {
+  min-height: 100dvh;
+  padding: max(12px, env(safe-area-inset-top)) 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.screen[hidden] {
+  display: none;
+}
+h1 {
+  font-size: 12vmin;
+  margin: 8vh 0 0;
+}
+.warn {
+  font-size: 6vmin;
+  line-height: 1.3;
+  max-width: 30em;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+button.big {
+  font-size: 6vmin;
+  padding: 4vmin;
+  background: #2f80ed;
+  border: 0;
+  font-weight: 700;
+}
+#drive {
+  padding: 0;
+  gap: 0;
+  height: 100dvh;
+}
+.top {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px 0;
+}
+.top #gear {
+  font-size: 22px;
+}
+.speeds {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2vmin;
+}
+.target span {
+  font-size: min(42vh, 40vw);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.own span {
+  font-size: min(12vh, 12vw);
+  font-weight: 600;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+small {
+  font-size: 0.4em;
+  opacity: 0.7;
+  margin-left: 0.4em;
+  font-weight: 400;
+}
+.target small {
+  font-size: min(6vh, 6vw);
+}
+.own small {
+  font-size: min(4vh, 4vw);
+}
+.band {
+  width: 100%;
+  text-align: center;
+  font-weight: 800;
+  font-size: min(14vh, 12vw);
+  padding: 2vh 0;
+  color: #0b1220;
+}
+.band.speedUp {
+  background: #1db954;
+}
+.band.easeOff {
+  background: #f5c518;
+}
+.band.hold {
+  background: #2f80ed;
+  color: #fff;
+}
+.band.none {
+  background: #6b7280;
+  color: #fff;
+}
+.status {
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  font-size: 14px;
+  color: #9ca3af;
+  text-align: center;
+}
+@media (orientation: landscape) {
+  .speeds {
+    flex-direction: row;
+    gap: 6vw;
+  }
+}
+#settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 16px;
+}
+#settings label.row {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+#settings input[type='text'],
+#settings input[type='password'],
+#settings input[type='number'],
+#settings select {
+  font: inherit;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #111827;
+  color: inherit;
+}

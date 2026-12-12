@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>Slink</title>
+  </head>
+  <body>
+    <section id="safety" class="screen">
+      <h1>Slink</h1>
+      <p class="warn">
+        Slink gives advice only. You are responsible for driving safely. Test it as a passenger
+        first. Never touch the phone while driving.
+      </p>
+      <button id="start" class="big">I understand, start</button>
+    </section>
+
+    <section id="drive" class="screen" hidden>
+      <div class="top">
+        <button id="gear" aria-label="Settings">&#9881;</button>
+        <button id="rec" aria-label="Record trip">Record</button>
+        <button id="export" aria-label="Export CSV" hidden>Export CSV</button>
+      </div>
+      <div class="speeds">
+        <div class="target"><span id="target">--</span><small>mph advised</small></div>
+        <div class="own"><span id="own">--</span><small>mph now</small></div>
+      </div>
+      <div id="band" class="band none">NO DATA</div>
+      <div id="status" class="status"></div>
+    </section>
+
+    <section id="settings" class="screen" hidden>
+      <h2>Settings <small>(change only when parked)</small></h2>
+      <label
+        >Data source
+        <select id="mode">
+          <option value="demo">Demo</option>
+          <option value="live">Live</option>
+        </select>
+      </label>
+      <div id="liveOpts">
+        <label class="row"><input type="checkbox" id="useTomTom" /> TomTom traffic</label>
+        <label class="row"
+          ><input type="checkbox" id="usePeers" /> Other Slink phones (peers)</label
+        >
+        <label>TomTom API key <input type="password" id="tomtomKey" autocomplete="off" /></label>
+        <label
+          >TomTom poll interval (seconds) <input type="number" id="tomtomInterval" min="10"
+        /></label>
+        <label
+          >Look-ahead distances (metres, comma separated) <input type="text" id="lookAhead"
+        /></label>
+        <label>Peer server URL <input type="text" id="serverUrl" /></label>
+      </div>
+      <label>Max speed (mph) <input type="number" id="maxSpeed" min="10" max="100" /></label>
+      <label class="row"><input type="checkbox" id="voice" /> Voice prompts</label>
+      <button id="settingsDone" class="big">Done</button>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

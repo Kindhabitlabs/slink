@@ -1,0 +1,4 @@
+import { defineConfig } from 'vite';
+
+// base './' makes the built folder work as plain static files from any path.
+export default defineConfig({ base: './' });

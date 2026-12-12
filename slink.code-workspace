@@ -1,0 +1,14 @@
+{
+  "folders": [
+    { "name": "Slink (root)", "path": "." },
+    { "name": "core", "path": "packages/core" },
+    { "name": "simulator", "path": "apps/sim" },
+    { "name": "phone app", "path": "apps/phone" },
+    { "name": "server", "path": "server" },
+  ],
+  "settings": {
+    "typescript.tsdk": "node_modules/typescript/lib",
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+}
