@@ -52,12 +52,18 @@
   }
 }
 
+/* Solid accent on light backgrounds: the orange/gold end of the gradient is
+   too faint there. The gradient fill is used only in dark mode. */
 .slink-gradient-text {
   color: var(--slink-accent);
-  background: var(--slink-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  .slink-gradient-text {
+    background: var(--slink-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 :focus-visible {
