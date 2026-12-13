@@ -1,23 +1,23 @@
-/** "Sunset": the shared Slink colour palette. */
+/** The shared Slink colour palette: midnight indigo plus the red, yellow and green of the logo arch. */
 export const PALETTE = {
   night: '#120B2E',
   violet: '#4B1D7A',
   purple: '#7B2FBE',
-  magenta: '#FF2E88',
+  red: '#F52236',
   pink: '#FF6FB5',
   orange: '#FF8A3D',
-  gold: '#FFC53D',
-  teal: '#19D3C5',
+  yellow: '#FFCC17',
+  green: '#19BC58',
   sky: '#4CC9F0',
 } as const;
 
 export const BRAND_STOPS: ReadonlyArray<{ offset: number; color: string }> = [
-  { offset: 0, color: '#FF2E88' },
-  { offset: 0.55, color: '#FF8A3D' },
-  { offset: 1, color: '#FFC53D' },
+  { offset: 0, color: '#F52236' },
+  { offset: 0.5, color: '#FFCC17' },
+  { offset: 1, color: '#19BC58' },
 ];
 
-export const BRAND_GRADIENT = 'linear-gradient(135deg, #FF2E88 0%, #FF8A3D 55%, #FFC53D 100%)';
+export const BRAND_GRADIENT = 'linear-gradient(90deg, #F52236 0%, #FFCC17 50%, #19BC58 100%)';
 
 /** Slow to fast, perceptually uniform ("plasma"-style ramp). */
 export const SPEED_RAMP: readonly string[] = [

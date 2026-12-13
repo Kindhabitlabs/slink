@@ -1,4 +1,4 @@
-/* Slink "Sunset" theme tokens. */
+/* Slink brand theme tokens: midnight indigo with the traffic-light arch (red, yellow, green). */
 /* @import must precede all other rules or browsers/bundlers ignore it. */
 @import './controls.css';
 :root {
@@ -8,18 +8,18 @@
   --slink-night: #120b2e;
   --slink-violet: #4b1d7a;
   --slink-purple: #7b2fbe;
-  --slink-magenta: #ff2e88;
+  --slink-red: #f52236;
   --slink-pink: #ff6fb5;
   --slink-orange: #ff8a3d;
-  --slink-gold: #ffc53d;
-  --slink-teal: #19d3c5;
+  --slink-yellow: #ffcc17;
+  --slink-green: #19bc58;
   --slink-sky: #4cc9f0;
-  --slink-gradient: linear-gradient(135deg, #ff2e88 0%, #ff8a3d 55%, #ffc53d 100%);
+  --slink-gradient: linear-gradient(90deg, #f52236 0%, #ffcc17 50%, #19bc58 100%);
 
   /* Advice cues */
-  --slink-cue-speedup: #12b886;
+  --slink-cue-speedup: #19bc58;
   --slink-cue-speedup-fg: #120b2e;
-  --slink-cue-easeoff: #ffb020;
+  --slink-cue-easeoff: #ffcc17;
   --slink-cue-easeoff-fg: #120b2e;
   --slink-cue-hold: #2f66ee;
   --slink-cue-hold-fg: #ffffff;
@@ -27,18 +27,18 @@
   --slink-cue-none-fg: #ffffff;
 
   /* Light scheme */
-  --slink-bg: #fff5f8;
+  --slink-bg: #fbf8f2;
   --slink-surface: #ffffff;
-  --slink-surface-2: #fde8f0;
-  --slink-fg: #1e1033;
-  --slink-muted: #6a5a7e;
-  --slink-border: #ecc9d9;
-  --slink-accent: #c81d6b;
+  --slink-surface-2: #f3eee4;
+  --slink-fg: #120b2e;
+  --slink-muted: #5c5570;
+  --slink-border: #e2d9c8;
+  --slink-accent: #c8101f;
   --slink-accent-fg: #ffffff;
   --slink-accent-2: #ff8a3d;
-  --slink-focus: #7b2fbe;
-  --slink-good-bg: #d8f5ea;
-  --slink-good-fg: #0b5b43;
+  --slink-focus: #3a2ba8;
+  --slink-good-bg: #ddf4e4;
+  --slink-good-fg: #0b5a2b;
   --slink-bad-bg: #ffe9c7;
   --slink-bad-fg: #8a3b00;
 }
@@ -48,15 +48,15 @@
     --slink-bg: #120b2e;
     --slink-surface: #1e1442;
     --slink-surface-2: #2a1b5a;
-    --slink-fg: #fbefff;
+    --slink-fg: #f7f3ff;
     --slink-muted: #b9a8d3;
     --slink-border: #3d2b72;
-    --slink-accent: #ff4fa3;
+    --slink-accent: #f52236;
     --slink-accent-fg: #120b2e;
     --slink-accent-2: #ff8a3d;
-    --slink-focus: #ffc53d;
-    --slink-good-bg: #0f4a3d;
-    --slink-good-fg: #7cf0cf;
+    --slink-focus: #ffcc17;
+    --slink-good-bg: #0e4425;
+    --slink-good-fg: #7de3a0;
     --slink-bad-bg: #4d2a14;
     --slink-bad-fg: #ffc98f;
   }
@@ -65,18 +65,18 @@
 /* Manual theme override (preview toggles): mirrors the values above. */
 :root[data-theme='light'] {
   color-scheme: light;
-  --slink-bg: #fff5f8;
+  --slink-bg: #fbf8f2;
   --slink-surface: #ffffff;
-  --slink-surface-2: #fde8f0;
-  --slink-fg: #1e1033;
-  --slink-muted: #6a5a7e;
-  --slink-border: #ecc9d9;
-  --slink-accent: #c81d6b;
+  --slink-surface-2: #f3eee4;
+  --slink-fg: #120b2e;
+  --slink-muted: #5c5570;
+  --slink-border: #e2d9c8;
+  --slink-accent: #c8101f;
   --slink-accent-fg: #ffffff;
   --slink-accent-2: #ff8a3d;
-  --slink-focus: #7b2fbe;
-  --slink-good-bg: #d8f5ea;
-  --slink-good-fg: #0b5b43;
+  --slink-focus: #3a2ba8;
+  --slink-good-bg: #ddf4e4;
+  --slink-good-fg: #0b5a2b;
   --slink-bad-bg: #ffe9c7;
   --slink-bad-fg: #8a3b00;
 }
@@ -85,42 +85,40 @@
   --slink-bg: #120b2e;
   --slink-surface: #1e1442;
   --slink-surface-2: #2a1b5a;
-  --slink-fg: #fbefff;
+  --slink-fg: #f7f3ff;
   --slink-muted: #b9a8d3;
   --slink-border: #3d2b72;
-  --slink-accent: #ff4fa3;
+  --slink-accent: #f52236;
   --slink-accent-fg: #120b2e;
   --slink-accent-2: #ff8a3d;
-  --slink-focus: #ffc53d;
-  --slink-good-bg: #0f4a3d;
-  --slink-good-fg: #7cf0cf;
+  --slink-focus: #ffcc17;
+  --slink-good-bg: #0e4425;
+  --slink-good-fg: #7de3a0;
   --slink-bad-bg: #4d2a14;
   --slink-bad-fg: #ffc98f;
 }
 /* END theme overrides */
 
-/* Solid accent on light backgrounds: the orange/gold end of the gradient is
-   too faint there. The gradient fill is used only in dark mode. */
+/* Title treatment: solid ink with a short red, yellow, green dash accent that echoes the logo arch.
+   (The class name is kept for existing pages; it no longer paints a gradient onto the text.) */
 .slink-gradient-text {
-  color: var(--slink-accent);
+  color: var(--slink-fg);
 }
-@media (prefers-color-scheme: dark) {
-  .slink-gradient-text {
-    background: var(--slink-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-}
-:root[data-theme='dark'] .slink-gradient-text {
-  background: var(--slink-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-:root[data-theme='light'] .slink-gradient-text {
-  background: none;
-  -webkit-text-fill-color: currentColor;
+.slink-gradient-text::after {
+  content: '';
+  display: block;
+  width: 1.7em;
+  height: 0.12em;
+  margin-top: 0.18em;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--slink-red) 0 30%,
+    transparent 30% 35%,
+    var(--slink-yellow) 35% 65%,
+    transparent 65% 70%,
+    var(--slink-green) 70% 100%
+  );
 }
 
 :focus-visible {

@@ -23,9 +23,9 @@
   background:
     linear-gradient(
       90deg,
-      var(--slink-magenta) 0%,
-      var(--slink-orange) calc(var(--fill) * 0.8),
-      var(--slink-gold) var(--fill),
+      var(--slink-red) 0%,
+      var(--slink-yellow) calc(var(--fill) * 0.8),
+      var(--slink-green) var(--fill),
       transparent var(--fill)
     ),
     var(--_track);
@@ -41,7 +41,7 @@
 .slink-range::-moz-range-progress {
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--slink-magenta), var(--slink-orange), var(--slink-gold));
+  background: linear-gradient(90deg, var(--slink-red), var(--slink-yellow), var(--slink-green));
 }
 .slink-range::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -314,7 +314,7 @@
   transition: transform 0.2s ease;
 }
 .slink-switch:checked {
-  background: linear-gradient(135deg, var(--slink-magenta), var(--slink-orange));
+  background: linear-gradient(135deg, var(--slink-red), var(--slink-yellow));
   box-shadow: inset 0 0 0 1px transparent;
 }
 .slink-switch:checked::before {

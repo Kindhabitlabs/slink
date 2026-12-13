@@ -6,7 +6,7 @@
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse 70% 300px at 10% 0%, #ff2e8814, transparent),
+    radial-gradient(ellipse 70% 300px at 10% 0%, #f5223614, transparent),
     radial-gradient(ellipse 60% 300px at 90% 0%, #ff8a3d1f, transparent), var(--slink-bg);
   color: var(--slink-fg);
   font:
