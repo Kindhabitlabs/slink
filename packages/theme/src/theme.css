@@ -7,10 +7,7 @@
   /* Palette */
   --slink-night: #120b2e;
   --slink-violet: #4b1d7a;
-  --slink-purple: #7b2fbe;
   --slink-red: #f52236;
-  --slink-pink: #ff6fb5;
-  --slink-orange: #ff8a3d;
   --slink-yellow: #ffcc17;
   --slink-green: #19bc58;
   --slink-sky: #4cc9f0;
@@ -35,7 +32,6 @@
   --slink-border: #e2d9c8;
   --slink-accent: #c8101f;
   --slink-accent-fg: #ffffff;
-  --slink-accent-2: #ff8a3d;
   --slink-focus: #3a2ba8;
   --slink-good-bg: #ddf4e4;
   --slink-good-fg: #0b5a2b;
@@ -53,7 +49,6 @@
     --slink-border: #3d2b72;
     --slink-accent: #f52236;
     --slink-accent-fg: #120b2e;
-    --slink-accent-2: #ff8a3d;
     --slink-focus: #ffcc17;
     --slink-good-bg: #0e4425;
     --slink-good-fg: #7de3a0;
@@ -73,7 +68,6 @@
   --slink-border: #e2d9c8;
   --slink-accent: #c8101f;
   --slink-accent-fg: #ffffff;
-  --slink-accent-2: #ff8a3d;
   --slink-focus: #3a2ba8;
   --slink-good-bg: #ddf4e4;
   --slink-good-fg: #0b5a2b;
@@ -90,7 +84,6 @@
   --slink-border: #3d2b72;
   --slink-accent: #f52236;
   --slink-accent-fg: #120b2e;
-  --slink-accent-2: #ff8a3d;
   --slink-focus: #ffcc17;
   --slink-good-bg: #0e4425;
   --slink-good-fg: #7de3a0;

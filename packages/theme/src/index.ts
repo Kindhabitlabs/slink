@@ -1,11 +1,7 @@
 /** The shared Slink colour palette: midnight indigo plus the red, yellow and green of the logo arch. */
 export const PALETTE = {
   night: '#120B2E',
-  violet: '#4B1D7A',
-  purple: '#7B2FBE',
   red: '#F52236',
-  pink: '#FF6FB5',
-  orange: '#FF8A3D',
   yellow: '#FFCC17',
   green: '#19BC58',
   sky: '#4CC9F0',
