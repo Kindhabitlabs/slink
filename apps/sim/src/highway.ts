@@ -125,7 +125,7 @@ function palm(x: number, h: number, r: number) {
   ctx.translate(x, h);
   ctx.scale(r, r);
   ctx.rotate(random() * Math.PI);
-  ctx.fillStyle = random() > 0.45 ? PALETTE.green : PALETTE.pink;
+  ctx.fillStyle = random() > 0.45 ? PALETTE.green : PALETTE.yellow;
   for (let leaf = 0; leaf < 8; leaf++) {
     ctx.rotate(Math.PI / 4);
     ctx.globalAlpha = 0.13 + random() * 0.18;
@@ -142,9 +142,9 @@ function palm(x: number, h: number, r: number) {
 }
 function landscape() {
   const dusk = ctx.createLinearGradient(0, 0, 1200, 350);
-  dusk.addColorStop(0, '#592055');
-  dusk.addColorStop(0.48, PALETTE.violet);
-  dusk.addColorStop(1, '#2e2357');
+  dusk.addColorStop(0, '#2a1b5a');
+  dusk.addColorStop(0.48, '#3d2b72');
+  dusk.addColorStop(1, '#1e1442');
   ctx.fillStyle = dusk;
   ctx.fillRect(0, 0, 1200, 350);
   for (let i = 0; i < 110; i++) {
@@ -169,8 +169,8 @@ function landscape() {
   }
   for (const [w, color] of [
     [22, PALETTE.red + '26'],
-    [12, PALETTE.pink + '55'],
-    [5, PALETTE.pink],
+    [12, PALETTE.red + '55'],
+    [5, PALETTE.red],
     [0, '#1e1442'],
   ] as const) {
     path(2, -5, merge, 42 + w, color);
@@ -215,9 +215,9 @@ function draw() {
     ctx.translate(c.x, y(c.lane, c.x));
     ctx.rotate(Math.atan(y(c.lane, c.x + 1) - y(c.lane, c.x)));
     box(-13, -5, 28, 15, 5, '#10192788');
-    box(-14, -7, 28, 14, 4, c.exit ? PALETTE.orange : c.enter ? PALETTE.green : PALETTE.sky);
+    box(-14, -7, 28, 14, 4, c.exit ? PALETTE.yellow : c.enter ? PALETTE.green : PALETTE.sky);
     box(-9, -6, 17, 12, 3, PALETTE.night);
-    box(-6, -5, 10, 10, 2, c.exit ? '#ffc190' : c.enter ? '#48e3cd' : '#bcecff');
+    box(-6, -5, 10, 10, 2, c.exit ? '#ffe9a0' : c.enter ? '#8fe8ad' : '#bcecff');
     for (const h of [-6, 3]) {
       box(11, h, 3, 3, 1, '#fffde2');
       box(-15, h - 1, 5, 5, 1, PALETTE.night);

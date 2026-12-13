@@ -77,7 +77,7 @@ footer span::before {
   background: var(--slink-green);
 }
 .exiting::before {
-  background: var(--slink-orange);
+  background: var(--slink-yellow);
 }
 .map:focus-visible {
   outline-offset: -4px;
